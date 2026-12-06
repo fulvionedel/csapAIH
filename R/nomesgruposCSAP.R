@@ -1,5 +1,6 @@
 #' @title Nomes dos grupos de causa da Lista Brasileira de Condições Sensíveis à Atenção Primária
 #' @aliases nomesgruposCSAP
+#' @family csapAIH
 #'
 #' @description Lista os grupos de causa da Lista Brasileira de Condições Sensíveis à Atenção Primária, segundo a Portaria do Ministério da Saúde do Brasil, com 19 grupos, ou segundo a publicação em Alfradique et al. (2009), com 20 grupos. Facilita a inclusão ddo grupo de causa como uma variável de um banco de dados. O texto pode ser apresentado em português, espanhol ou inglês.
 #'

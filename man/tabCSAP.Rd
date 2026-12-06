@@ -38,4 +38,12 @@ Brasil. Ministério da Saúde. Secretaria de Atenção à Saúde. Portaria No 22
 }
 \seealso{
 \code{\link{csapAIH}}, \code{\link{nomesgruposCSAP}}
+
+Other csapAIH:
+\code{\link[=descreveCSAP]{descreveCSAP()}},
+\code{\link[=desenhaCSAP]{desenhaCSAP()}},
+\code{\link[=fetchcsap.healthbR]{fetchcsap.healthbR()}},
+\code{\link[=fetchcsap2]{fetchcsap2()}},
+\code{\link[=nomesgruposCSAP]{nomesgruposCSAP()}}
 }
+\concept{csapAIH}

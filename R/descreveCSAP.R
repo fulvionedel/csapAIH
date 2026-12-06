@@ -1,6 +1,7 @@
 #' @title Tabular Condições Sensíveis à Atenção Primária
 #' @description Constrói uma tabela de frequências absolutas e relativas das CSAP por grupo de causa
 #' @aliases descreveCSAP
+#' @family csapAIH
 #'
 #' @param grupos Pode ser:
 #' \itemize{

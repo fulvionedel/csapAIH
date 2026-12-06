@@ -1,6 +1,7 @@
 #' @title Gráfico das Condições Sensíveis à Atenção Primária
 #' @description Desenha um gráfico de barras das CSAP por grupo de causa segundo a Lista Brasileira de Internações por Condições Sensíveis à Atenção Primária. Permite a lista oficial publicada em Portaria Ministerial, com 19 grupos de causa, ou a lista com 20 grupos, publicada por Alfradique et al.
 #' @aliases desenhaCSAP
+#' @family csapAIH
 #'
 #' @param dados O objeto com as informações a serem desenhadas. Pode ser: (ver \code{\link{descreveCSAP}})
 #' \itemize{
