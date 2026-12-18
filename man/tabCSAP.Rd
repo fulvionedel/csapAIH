@@ -4,10 +4,12 @@
 \alias{tabCSAP}
 \title{Tabular Condições Sensíveis à Atenção Primária (CSAP)}
 \usage{
-tabCSAP(x, digits = 2, lang = "pt.ca", format = FALSE)
+tabCSAP(data, x, digits = 2, lang = "pt.ca", format = FALSE)
 }
 \arguments{
-\item{x}{Um vetor da classe \code{factor} com os grupos de causa CSAP, nomeados de acordo com o resultado da função \code{\link{csapAIH}}. Esse vetor não precisa ser gerado pela função \code{\link{csapAIH}}, mas deve conter todos os 19 ou 20 grupos de causa da lista utilizada, ainda que sua frequência seja zero, e também devem ser rotulados da mesma forma e ordem que na função, isto é, "g01", "g02", ..., "g19" ou "g20".}
+\item{data}{O banco de dados contendo a variável com os grupos de causa CSAP (v. o argumento \code{x}, a seguir), se este for o caso.}
+
+\item{x}{Um vetor da classe \code{factor} com os grupos de causa CSAP, nomeados de acordo com o resultado da função \code{\link{csapAIH}}. Esse vetor não precisa ser gerado pela função \code{\link{csapAIH}}, mas os grupos de causa devem estar rotulados da mesma forma e, se for um fator, ordem que na função, isto é, "g01", "g02", ..., "g19" ou "g20". Se a variável for um vetor no espaço de trabalho ou se a chamada já a referir com o banco a que pertence, como em \code{banco$variavel}, então o argumento \code{data} deve estar vazio e \code{x} deve ser explicitamente nomeado, como em \code{x = vetor} ou \code{x = banco$variavel}.}
 
 \item{digits}{número de decimais para o arredondamento (com \code{\link{round}}).}
 
@@ -16,25 +18,35 @@ tabCSAP(x, digits = 2, lang = "pt.ca", format = FALSE)
 \item{format}{A tabela deve ser formatada para impressão? (default = FALSE).}
 }
 \value{
-Uma tabela com a frequência absoluta dos grupos de causa e sua distribuição proporcional sobre o total de internações e sobre o total de ICSAP. #'
+Uma tabela com a frequência absoluta dos grupos de causa e sua distribuição proporcional sobre o total de internações e sobre o total de ICSAP.
 }
 \description{
-Tabular Condições Sensíveis à Atenção Primária (CSAP) segundo a Lista Brasileira de Internações por Condições Sensíveis à Atenção Primária. Permite o uso da lista da portaria ministerial, com 19 grupos de causa, e da lista publicada por Alfradique et al., com 20 grupos de causa.
+Tabular Condições Sensíveis à Atenção Primária (CSAP) segundo a Lista Brasileira de Internações por Condições Sensíveis à Atenção Primária, em suas duas versões. Usa por padrão a lista da portaria ministerial, com 19 grupos de causa, (Brasil, 2008) e permite o uso da lista com 20 grupos de causa (Alfradique et al., 2009), recomendada pela Organização Panamericana da Saúde (OPS, 2013).
 }
 \examples{
-# data("aih500")
-tabCSAP(csapAIH(aih500)$grupo)
-tabCSAP(csapAIH(aih500)$grupo, lang = "pt.sa")
-tabCSAP(csapAIH(aih500)$grupo, lang = "en")
-tabCSAP(csapAIH(aih500)$grupo, lang = "es")
-tabCSAP(csapAIH(aih500, lista = "Alfradique")$grupo)
-tabCSAP(csapAIH(aih500, lista = "Alfradique")$grupo,lang = "pt.sa")
-tabCSAP(csapAIH(aih500, lista = "Alfradique")$grupo,lang = "en")
-tabCSAP(csapAIH(aih500, lista = "Alfradique")$grupo,lang = "es")
+data("aih500")
+csaps <- csapAIH(aih500)
+csaps$grupo2 <- as.character(csaps$grupo)
+csaps |>
+  tabCSAP(grupo2)
+aih500 |>
+  csapAIH() |>
+  tabCSAP(lang = "pt.sa")
+csapAIH(aih500) |>
+  tabCSAP(lang = "en")
+csapAIH(aih500, lista = "Alfradique") |>
+  tabCSAP(lang = "es")
+tabCSAP(x = csapAIH(aih500)$grupo)
+csapAIH(aih500) |>
+  tabCSAP(x = grupo)
 
 }
 \references{
 Brasil. Ministério da Saúde. Secretaria de Atenção à Saúde. Portaria No 221, de 17 de abril de 2008. \url{http://bvsms.saude.gov.br/bvs/saudelegis/sas/2008/prt0221_17_04_2008.html}
+
+Alfradique ME, Bonolo P de F, Dourado I, Lima-Costa MF, Macinko J, Mendonça CS, et al. Internações por condições sensíveis à atenção primária: a construção da lista brasileira como ferramenta para medir o desempenho do sistema de saúde (Projeto ICSAP - Brasil). Cad Saude Publica. 2009 Jun;25(6):1337–49. Available from: http://www.scielo.br/pdf/csp/v25n6/16.pdf
+
+Organización Panamericana de la Salud (OPS). Plan estratégico de la OPS 2014-2019. En pro de la salud: Desarrollo sostenible y equidad". OPS, editor. Washington; 2013. 162 p. Available from: www.paho.org/hq/index.php?option=com_docman&task=doc_download&gid=23052&Itemid=270&lang=es.
 }
 \seealso{
 \code{\link{csapAIH}}, \code{\link{nomesgruposCSAP}}
