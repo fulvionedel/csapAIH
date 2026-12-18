@@ -1,0 +1,37 @@
+NEW
+Titulo1=Movimento de AIH - Arquivos Reduzidos - Brasil - 2008
+Titulo2=Freqüência por Sexo segundo Sensíveis At.Bas.3
+[Opções]
+DEF=C:\Users\fulvi\Dropbox\tabwin\RD2008.DEF
+PATH=C:\Users\fulvi\Dropbox\scripts\pacotes\csapAIH\data-raw\RD*.DBC
+Linha=Sensíveis At.Bas.3
+Coluna=Sexo
+Incremento=Freqüência
+Suprime_Linhas_Zeradas=false
+Suprime_Colunas_Zeradas=true
+Não_Classificados=0
+[Arquivos]
+RDRS1801.dbc
+Registros_Processados= 60529
+Tempo_Decorrido= 0:00
+"Sensíveis At.Bas.3";"Masculino";"Feminino";"Total"
+"1. Doenças preveníveis p/imuniz/condições sensív";99;50;149
+"2. Gastroenterites Infecciosas e complicações";401;401;802
+"3. Anemia";27;46;73
+"4. Deficiências nutricionais";122;119;241
+"5. Infecções de ouvido, nariz e garganta";89;79;168
+"6. Pneumonias bacterianas";336;317;653
+"7. Asma";109;125;234
+"8. Doencas pulmonares";699;517;1216
+"9. Hipertensão";60;87;147
+"10. Angina";591;414;1005
+"11. Insuficiência cardíaca";648;746;1394
+"12. Doenças cerebrovasculares";715;663;1378
+"13. Diabetes melitus";334;410;744
+"14. Epilepsias";187;144;331
+"15. Infecção no rim e trato urinário";412;948;1360
+"16. Infecção da pele e tecido subcutâneo";242;217;459
+"17. Doença Inflamatória órgãos pélvicos femininos";0;133;133
+"18. Úlcera gastrointestinal";115;80;195
+"19. Doenças relacionadas ao pré-natal e parto";53;169;222
+"Total";5239;5665;10904
