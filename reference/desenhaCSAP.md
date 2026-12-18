@@ -213,6 +213,12 @@ o resultado da função, v.g. "g01", "g02", ..., "g19".
 [`ggplot`](https://ggplot2.tidyverse.org/reference/ggplot.html),
 [`nomesgruposCSAP`](https://fulvionedel.github.io/csapAIH/reference/nomesgruposCSAP.md)
 
+Other csapAIH:
+[`descreveCSAP()`](https://fulvionedel.github.io/csapAIH/reference/descreveCSAP.md),
+`fetchcsap.healthbR()`, `fetchcsap2()`,
+[`nomesgruposCSAP()`](https://fulvionedel.github.io/csapAIH/reference/nomesgruposCSAP.md),
+[`tabCSAP()`](https://fulvionedel.github.io/csapAIH/reference/tabCSAP.md)
+
 ## Examples
 
 ``` r

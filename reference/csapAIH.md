@@ -628,6 +628,10 @@ str(teste8)
 ##--------------------------------------------------------
 teste9 <- csapAIH(eeh20, sihsus = FALSE, cid = cau_cie10)
 #> Importados 1.000 registros.
+#> Warning: `zap_formats()` was deprecated in haven 2.6.0.
+#> ℹ Please use `zap_meta()` instead.
+#> ℹ The deprecated feature was likely used in the csapAIH package.
+#>   Please report the issue at <https://github.com/fulvionedel/csapAIH/issues>.
 #> Excluídos 150 registros de parto (15% do total).
 str(teste9)
 #> 'data.frame':    850 obs. of  38 variables:

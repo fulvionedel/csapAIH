@@ -73,6 +73,12 @@ Tabulações com a lista de 20 grupos de causa deve ser feita com esta
 [`nomesgruposCSAP`](https://fulvionedel.github.io/csapAIH/reference/nomesgruposCSAP.md),
 [`tabCSAP`](https://fulvionedel.github.io/csapAIH/reference/tabCSAP.md)
 
+Other csapAIH:
+[`desenhaCSAP()`](https://fulvionedel.github.io/csapAIH/reference/desenhaCSAP.md),
+`fetchcsap.healthbR()`, `fetchcsap2()`,
+[`nomesgruposCSAP()`](https://fulvionedel.github.io/csapAIH/reference/nomesgruposCSAP.md),
+[`tabCSAP()`](https://fulvionedel.github.io/csapAIH/reference/tabCSAP.md)
+
 ## Examples
 
 ``` r

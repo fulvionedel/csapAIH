@@ -225,13 +225,13 @@ healthbR::sih_data(2025, 1:6, uf = "RS") |>
 ⠹ Downloading [2/6]  [32m■■■■■■■■■■■                      [39m | ETA:  1m
 
  [1m [22m [36mℹ [39m Downloading SIH data: RS 2025/03...
-⠸ Downloading [3/6]  [32m■■■■■■■■■■■■■■■■                 [39m | ETA:  1m
+⠸ Downloading [3/6]  [32m■■■■■■■■■■■■■■■■                 [39m | ETA: 45s
 
  [1m [22m [36mℹ [39m Downloading SIH data: RS 2025/04...
-⠼ Downloading [4/6]  [32m■■■■■■■■■■■■■■■■■■■■■            [39m | ETA: 37s
+⠼ Downloading [4/6]  [32m■■■■■■■■■■■■■■■■■■■■■            [39m | ETA: 33s
 
  [1m [22m [36mℹ [39m Downloading SIH data: RS 2025/05...
-⠴ Downloading [5/6]  [32m■■■■■■■■■■■■■■■■■■■■■■■■■■       [39m | ETA: 20s
+⠴ Downloading [5/6]  [32m■■■■■■■■■■■■■■■■■■■■■■■■■■       [39m | ETA: 18s
 
  [1m [22m [36mℹ [39m Downloading SIH data: RS 2025/06...
 ⠴ Downloading [6/6]  [32m■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■  [39m | ETA:  0s

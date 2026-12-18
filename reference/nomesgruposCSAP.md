@@ -71,6 +71,12 @@ Brasil. Ministério da Saúde. Secretaria de Atenção à Saúde. Portaria No
 [`desenhaCSAP`](https://fulvionedel.github.io/csapAIH/reference/desenhaCSAP.md)
 [`adinomes`](https://fulvionedel.github.io/csapAIH/reference/adinomes.md)
 
+Other csapAIH:
+[`descreveCSAP()`](https://fulvionedel.github.io/csapAIH/reference/descreveCSAP.md),
+[`desenhaCSAP()`](https://fulvionedel.github.io/csapAIH/reference/desenhaCSAP.md),
+`fetchcsap.healthbR()`, `fetchcsap2()`,
+[`tabCSAP()`](https://fulvionedel.github.io/csapAIH/reference/tabCSAP.md)
+
 ## Examples
 
 ``` r

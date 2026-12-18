@@ -59,11 +59,11 @@ popbr(2025) |> head()
 popbr(2025, idade = TRUE) |> head()
 #>   munic_res  ano sexo fxetar5 fxetaria populacao
 #> 1    110001 2025 masc     0-4      000       148
-#> 2    110002 2025 masc     0-4      000       732
-#> 3    110003 2025 masc     0-4      000        31
-#> 4    110004 2025 masc     0-4      000       640
-#> 5    110005 2025 masc     0-4      000       112
-#> 6    110006 2025 masc     0-4      000        86
+#> 2    110001 2025  fem     0-4      000       141
+#> 3    110001 2025 masc     0-4      001       150
+#> 4    110001 2025  fem     0-4      001       143
+#> 5    110001 2025 masc     0-4      002       154
+#> 6    110001 2025  fem     0-4      002       146
 if (FALSE) { # \dontrun{
 anos <- popbr(2017:2019)
 xtabs(populacao ~ fxetar5 + sexo + ano, anos) |> ftable(col.vars = c("ano", "sexo"))
