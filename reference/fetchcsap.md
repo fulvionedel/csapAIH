@@ -158,7 +158,7 @@ rr.comp <- fetchcsap(2023, uf = "RR", mesfim = 1, periodo = 'competencia')
 #> ✔ Downloaded and read 1 of 1 DataSUS file.
 #> Importados 4.734 registros.
 #> Excluídos 1.166 (24,6%) registros de procedimentos obstétricos.
-#> Excluídos NA (NA%) registros de AIH de longa permanência.
+#> Excluídos 0 (0%) registros de AIH de longa permanência.
 #> Exportados 3.568 (75,4%) registros.
 nrow(rr.comp)
 #> [1] 3568
@@ -185,7 +185,7 @@ rr.int <- fetchcsap(2023, mesfim = 1, uf = "RR")
 #> ✔ Downloaded and read 6 of 6 DataSUS files.
 #> Importados 4.156 registros.
 #> Excluídos 1.044 (25,1%) registros de procedimentos obstétricos.
-#> Excluídos NA (NA%) registros de AIH de longa permanência.
+#> Excluídos 0 (0%) registros de AIH de longa permanência.
 #> Exportados 3.112 (74,9%) registros.
 nrow(rr.int)
 #> [1] 3112
