@@ -307,9 +307,8 @@ csapAIH <- function(x, lista = "MS", grupos=TRUE, sihsus=TRUE, procobst.rm=TRUE,
         # Exclusão das AIHs de longa permanência
         #
         if (longa.rm == TRUE) {
-          fr <- table(x$IDENT)[2]
+          fr <- sum(x$IDENT == 5, na.rm = TRUE) # Agradeço a [Sidney Bissoli](https://github.com/fulvionedel/csapAIH/issues/17)
           pfr <- round((fr/nlidos)*100,1)
-          # pfr <- round(prop.table(table(x$IDENT))[2]*100,1)
           fr.form <- suppressWarnings(format(fr, big.mark = "."))
           pfr.form <- format(pfr, decimal.mark = ",")
           x <- subset(x, x$IDENT==1)
