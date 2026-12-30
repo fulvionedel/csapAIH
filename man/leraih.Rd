@@ -7,9 +7,12 @@
 leraih(
   x,
   arquivo = TRUE,
-  procobst.rm = TRUE,
-  parto.rm = TRUE,
-  longa.rm = TRUE,
+  sep = ",",
+  procobst.rm = FALSE,
+  parto.rm = FALSE,
+  longa.rm = FALSE,
+  cep = NULL,
+  cnes = NULL,
   vars = NULL,
   ...
 )
@@ -19,15 +22,21 @@ leraih(
 
 \item{arquivo}{x é um arquivo de dados? Padrão é \code{TRUE}.}
 
-\item{procobst.rm}{As internações para procedimentos obstétricos devem ser excluídas? Padrão é \code{TRUE}. V. details.}
+\item{sep}{usado para a leitura de arquivos da AIH em formato CSV; pode ser ";" para arquivos separados por ponto-e-vírgula e com vírgula como separador decimal, ou "," para arquivos separados por vírgula e com ponto como separador decimal.}
 
-\item{parto.rm}{\code{TRUE} (padrão) exclui as internações por parto (\code{ver detalhes});}
+\item{procobst.rm}{As internações para procedimentos obstétricos devem ser excluídas? Padrão é \code{TRUE}. v. details.}
 
-\item{longa.rm}{As internações de longa permanência (tipo 5) devem ser excluídas? Padrão é \code{TRUE}. V. details.}
+\item{parto.rm}{\code{TRUE} (padrão) exclui as internações por parto (\code{v. detalhes});}
 
-\item{vars}{Variáveis da AIH para seleção. O padrão (\code{vars = NULL}), seleciona o conjunto usado em \code{\link{csapAIH}}. V. details.}
+\item{longa.rm}{As internações de longa permanência (tipo 5) devem ser excluídas? Padrão é \code{TRUE}. v. details.}
 
-\item{...}{outros parâmetros das funções utilizadas}
+\item{cep}{argumento lógico; \code{TRUE} (padrão) inclui no banco o Código de Endereçamento Postal do indivíduo.}
+
+\item{cnes}{argumento lógico; \code{TRUE} (padrão) inclui no banco o nº do hospital no Cadastro Nacional de Estabelecimentos de Saúde.}
+
+\item{vars}{Variáveis da AIH para seleção. O padrão (\code{vars = NULL}), seleciona o conjunto usado em \code{\link{csapAIH}}. v. details.}
+
+\item{...}{outros parâmetros das funções utilizadas para a leitura de arquivos.}
 }
 \description{
 Lê os "arquivos reduzidos" da Autorização de Internação Hospitalar (AIH).
@@ -36,12 +45,12 @@ Lê os "arquivos reduzidos" da Autorização de Internação Hospitalar (AIH).
 \itemize{
   \item x pode ser:
    \enumerate{
-    \item um arquivo de dados armazenado num diretório;
-    \item um banco de dados, ou um vetor da classe \code{factor} presente como objeto no espaço de trabalho do R, em que uma das variáveis, ou o vetor, contenha códigos da CID-10.
+    \item um arquivo de dados (RD*) armazenado num diretório;
+    \item um banco de dados presente como objeto no espaço de trabalho do R, com a estrutura dos arquivos da AIH e pelo menos com as variáveis da "lista mínima" do argumento \code{vars}.
    }
-Se for um arquivo, o nome deve ser escrito entre aspas e com a extensão do arquivo (DBC, DBF ou CSV, em minúsculas ou maiúsculas). Se não estiver no diretório de trabalho ativo, seu nome deve ser precedido pelo caminho (path) até o diretório de armazenamento. Se estiver em outro formato, podem-se usar os argumentos da função \code{\link{read.table}} para leitura dos dados.
+Se for um arquivo, o nome deve ser escrito entre aspas e com a extensão do arquivo (DBC, DBF ou CSV, em minúsculas ou maiúsculas). Se não estiver no diretório de trabalho ativo, seu nome deve ser precedido pelo caminho (path) até o diretório de armazenamento. Se estiver em outro formato, podem-se usar os argumentos da função \code{\link{read.table}} para tentar a leitura dos dados.
 
-\item \code{procbst.rm} TRUE (padrão) exclui as internações por procedimentos relacionados ao parto ou abortamento. São excluídas as internações pelos seguintes procedimentos obstétricos, independente do diagnóstico principal de internação (variável `DIAGPRINC`):
+\item \code{procbst.rm} TRUE (padrão) exclui as internações por procedimentos relacionados ao parto ou abortamento. São excluídas as internações pelos seguintes procedimentos obstétricos registrados na variável \code{PROC_REA}, independente do diagnóstico principal de internação:
   \itemize{
    \item 0310010012  ASSISTENCIA AO PARTO S/ DISTOCIA
    \item 0310010020  ATENDIMENTO AO RECÉM-NASCIDO EM SALA DE PARTO
@@ -54,7 +63,7 @@ Se for um arquivo, o nome deve ser escrito entre aspas e com a extensão do arqu
    \item 0411020013  CURETAGEM PÓS-ABORTAMENTO / PUERPERAL
    \item 0411020021  EMBRIOTOMIA
    }
-\item \code{parto.rm } TRUE (padrão) exclui as internações por parto pelo campo diagnóstico, independente do procedimento. São excluídas as internações com os seguintes diagnósticos (CID-10):
+\item \code{parto.rm } TRUE (padrão) exclui as internações por parto pelo campo diagnóstico (variável \code{DIAG_PRINC}), independente do procedimento. São excluídas as internações com os seguintes diagnósticos (CID-10):
  \itemize{
   \item O80 Parto único espontâneo
   \item O81 Parto único por fórceps ou vácuo-extrator
@@ -67,15 +76,22 @@ Se for um arquivo, o nome deve ser escrito entre aspas e com a extensão do arqu
 É retornada uma mensagem informando o número de registros lidos, o número e proporção de registros excluídos e o total de registros importados.
 }
 \examples{
-leraih(aih500) |> head()
-leraih(aih500, procobst.rm = FALSE) |> head()
-leraih(aih500, parto.rm = FALSE) |> head()
+leraih(aih500) |> head(2)
+leraih(aih500, procobst.rm = TRUE) |> head(2)
+leraih(aih500, parto.rm = TRUE) |> head(2)
+leraih(aih500, vars = "RACA_COR") |> head(2)
+leraih(aih500, vars = "pessoa") |> head(2)
+leraih(aih500, vars = "custo") |> head(2)
 \dontrun{
-leraih("data-raw/RDRS1801.dbc", vars = c("DIAG_PRINC", "SEXO", "IDADE", "MUNIC_RES")) |> head()
-leraih("data-raw/RDRS1801.dbf", vars = c("DIAG_PRINC", "SEXO", "IDADE", "COD_IDADE")) |> head()
+leraih("data-raw/RDRS1801.csv") |> head(2)
+leraih("data-raw/RDRS1801.dbc") |> head(2)
+leraih("data-raw/RDRS1801.dbf") |> head(2)
+leraih("data-raw/RDRS1801.dbc", procobst.rm = TRUE) |> head(2)
+leraih("data-raw/RDRS1801.dbc", cep = TRUE) |> head(2)
 }
 
 }
 \seealso{
-\code{\link{proc.obst}} \code{\link{partos}}
+\code{\link{read.table}}, \code{\link{read.csv}}, \code{\link[read.dbc]{read.dbc}},
+  \code{\link{proc.obst}} \code{\link{partos}}
 }
