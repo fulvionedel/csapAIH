@@ -181,6 +181,7 @@
 #' merge(aih100[, vars], by.x = "n.aih", by.y = "N_AIH")
 #' names(teste13)
 #'
+#' @importFrom data.table is.data.table
 #'
 #' @export
 #'
@@ -212,8 +213,9 @@ csapAIH <- function(x, lista = "MS", grupos=TRUE, sihsus=TRUE, procobst.rm=TRUE,
     }
     if (sihsus == FALSE) {
       if (is.data.frame(x)) {
-        cid <- x[,deparse(substitute(cid))]
-        # cid <- x[,cid]
+        if(data.table::is.data.table(x)) x <- data.frame(x)
+        cid <- x[, deparse(substitute(cid))]
+        if(is.factor(cid)) cid <- as.character(cid)
         juntar <- x
       }
     }

@@ -8,7 +8,7 @@
 #' data(aih100)
 #' # Selecionar os diagnósticos de parto em um vetor
 #' partos(aih100$DIAG_PRINC)
-#' # Selecionar os diagnósticos de parto em um vetor (mesma coisa, explicitando o argumento 'opus')
+#' # Mesmo resultado que o anterior, apenas explicita o argumento 'opus')
 #' partos(aih100$DIAG_PRINC, 1)
 #' # Excluir os diagnósticos de parto em um vetor
 #' partos(aih100$DIAG_PRINC, 2)
