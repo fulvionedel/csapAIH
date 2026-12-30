@@ -73,8 +73,7 @@
 #'
 #' @export
 #'
-leraih <- function(x, arquivo=TRUE, sep = ",", procobst.rm=FALSE, parto.rm=FALSE, longa.rm=FALSE, cep=NULL, cnes=NULL, vars = NULL, ...)
-  {
+leraih <- function(x, arquivo = TRUE, sep = ",", procobst.rm = FALSE, parto.rm = FALSE, longa.rm = FALSE, cep = NULL, cnes = NULL, vars = NULL, ...) {
   # Define parâmetro 'arquivo' = FALSE se x for um data frame no espaço de trabalho
   if (is.data.frame(x)) {
     arquivo <- FALSE

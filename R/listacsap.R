@@ -1,5 +1,5 @@
 # Função para definir a lista CSAP a ser utilizada
-# Estão implantadas as duas versões da Lista Brasileira,
+# Estão implementadas as duas versões da Lista Brasileira,
 # a da Portaria Ministerial e a publicada por Alfradique et al.
 #
 listacsap <- function(cid, lista = "MS") {

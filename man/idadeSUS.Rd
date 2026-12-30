@@ -26,38 +26,19 @@ Computa a idade em anos completos, a "faixa etária detalhada" e faixa etária q
 O campo \code{IDADE} nas bases de dados do SIH e do SIM não é a idade em anos mas o tempo de vida em dias, meses, anos ou anos após a centena, de acordo com outro campo, (\code{COD_IDADE}) no SIH, ou um "subcampo" (1º dígito do campo \code{IDADE}) no SIM. Analisar o campo \code{IDADE} como se fosse a idade em anos completos pode gerar equívocos. A função computa a idade do indivíduo, evitando esse erro, e o classifica em faixas etárias utilizadas pelo DATASUS em suas ferramentas de tabulação, o TABNET e TabWin. Para os dados de hospitalização (\code{sis = "SIH"}) ou de mortalidade em todas as idades (\code{sis = "SIM"}), é computada a idade em anos completos, a faixa etária quinquenal e a "faixa etária detalhada". Quando \code{sis = "SIM-DOINF"}, é computada a faixa etária em menores de um ano, classificada segundo os componentes da Taxa de Mortalidade Infantil (isto é, \emph{Neonatal precoce} (0 a 6 dias), \emph{Neonatal tardia} (7 a 27 dias), \emph{Pós-neonatal} (28 a 364 dias).
 }
 \examples{
+# Hospitalizações
+# ----------------
 \dontrun{
 df <- read.dbc::read.dbc("rdrs1801.dbc")
 idades <- idadeSUS(df)
-
-# Em ordem, para pegar apenas um fator com a categoria desejada:
-## Idade em anos completos
-idade.ano.a <- idadeSUS(df)[1] # "data.frame" com 1 variável
-idade.ano.b <- idadeSUS(df)[,1] # vetor numérico
-idade.ano.c <- idadeSUS(df)["idade"] # "data.frame" com 1 variável
-all.equal(idade.ano.a, idade.ano.b)
-all.equal(idade.ano.a, idade.ano.c)
-all.equal(as.numeric(as.matrix(idade.ano.a)), idade.ano.b)
-attributes (idade.ano.b)
-
-## Faixa etária detalhada
-idade.detalhada.a <- idadeSUS(df)[2]
-idade.detalhada.b <- idadeSUS(df)[,2]
-idade.detalhada.c <- idadeSUS(df)["fxetar.det"]
-
-## Faixa etária quinquenal
-idade.fxet5.a <- idadeSUS(df)[3]
-idade.fxet5.a <- idadeSUS(df)[,3]
-idade.fxet5.a <- idadeSUS(df)["fxetar5"]
+str(idades)
+summarise(idades)
 }
 
 data("aih100")
 idades <- idadeSUS(aih100)
 str(idades)
-head(idades)
-idade.ano <- idadeSUS(aih100)[1] ; str(idade.ano)
-idade.detalhada <- idadeSUS(aih100)[,2] ; str(idade.detalhada)
-idade.fxet5 <- idadeSUS(aih100)["fxetar5"] ; str(idade.fxet5)
+summarise(idades)
 
 # Mortalidade
 # ----------------

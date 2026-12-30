@@ -21,38 +21,19 @@
 #' Brasil. Ministério da Saúde. DATASUS. Tab para Windows -- TabWin. Ministério da Saúde: Brasília, 2010.
 #'
 #' @examples
+#' # Hospitalizações
+#' # ----------------
 #' \dontrun{
 #' df <- read.dbc::read.dbc("rdrs1801.dbc")
 #' idades <- idadeSUS(df)
-#'
-#' # Em ordem, para pegar apenas um fator com a categoria desejada:
-#' ## Idade em anos completos
-#' idade.ano.a <- idadeSUS(df)[1] # "data.frame" com 1 variável
-#' idade.ano.b <- idadeSUS(df)[,1] # vetor numérico
-#' idade.ano.c <- idadeSUS(df)["idade"] # "data.frame" com 1 variável
-#' all.equal(idade.ano.a, idade.ano.b)
-#' all.equal(idade.ano.a, idade.ano.c)
-#' all.equal(as.numeric(as.matrix(idade.ano.a)), idade.ano.b)
-#' attributes (idade.ano.b)
-#'
-#' ## Faixa etária detalhada
-#' idade.detalhada.a <- idadeSUS(df)[2]
-#' idade.detalhada.b <- idadeSUS(df)[,2]
-#' idade.detalhada.c <- idadeSUS(df)["fxetar.det"]
-#'
-#' ## Faixa etária quinquenal
-#' idade.fxet5.a <- idadeSUS(df)[3]
-#' idade.fxet5.a <- idadeSUS(df)[,3]
-#' idade.fxet5.a <- idadeSUS(df)["fxetar5"]
+#' str(idades)
+#' summarise(idades)
 #' }
 #'
 #' data("aih100")
 #' idades <- idadeSUS(aih100)
 #' str(idades)
-#' head(idades)
-#' idade.ano <- idadeSUS(aih100)[1] ; str(idade.ano)
-#' idade.detalhada <- idadeSUS(aih100)[,2] ; str(idade.detalhada)
-#' idade.fxet5 <- idadeSUS(aih100)["fxetar5"] ; str(idade.fxet5)
+#' summarise(idades)
 #'
 #' # Mortalidade
 #' # ----------------
@@ -64,8 +45,7 @@
 #' }
 #'
 #' @export
-idadeSUS <- function(dados, sis = "SIH")
-{
+idadeSUS <- function(dados, sis = "SIH"){
   sis <- tolower(sis)
   if(sis %in% c("sih", "SIH", "sim", "SIM", "sim-doinf", "SIM-DOINF") == FALSE) {
     stop("sis precisa ser 'SIH', 'SIM' ou 'SIM-DOINF")
