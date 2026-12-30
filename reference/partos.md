@@ -31,7 +31,7 @@ data(aih100)
 # Selecionar os diagnósticos de parto em um vetor
 partos(aih100$DIAG_PRINC)
 #>  [1] "O829" "O808" "O828" "O800" "O800" "O820" "O828" "O809" "O809" "O809"
-# Selecionar os diagnósticos de parto em um vetor (mesma coisa, explicitando o argumento 'opus')
+# Mesmo resultado que o anterior, apenas explicita o argumento 'opus')
 partos(aih100$DIAG_PRINC, 1)
 #>  [1] "O829" "O808" "O828" "O800" "O800" "O820" "O828" "O809" "O809" "O809"
 # Excluir os diagnósticos de parto em um vetor

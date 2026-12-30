@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">csapAIH</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.5</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.5.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -869,110 +869,108 @@
 <span class="r-in"><span><span class="co">## a classificação ao banco:</span></span></span>
 <span class="r-in"><span><span class="va">teste11</span> <span class="op">&lt;-</span> <span class="fu">csapAIH</span><span class="op">(</span><span class="va">aih500</span>, sihsus <span class="op">=</span> <span class="cn">FALSE</span>, cid <span class="op">=</span> <span class="va">DIAG_PRINC</span><span class="op">)</span></span></span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Importados 500 registros.</span>
-<span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>‘&lt;’ not meaningful for factors</span>
-<span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>‘&gt;=’ not meaningful for factors</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> Excluídos 500 registros de parto (100% do total).</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Excluídos 41 registros de parto (8,2% do total).</span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/utils/str.html" class="external-link">str</a></span><span class="op">(</span><span class="va">teste11</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 'data.frame':	0 obs. of  115 variables:</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  $ UF_ZI     : Factor w/ 63 levels "430000","430070",..: </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  $ ANO_CMPT  : Factor w/ 1 level "2018": </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  $ MES_CMPT  : Factor w/ 1 level "01": </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  $ ESPEC     : Factor w/ 12 levels "01","02","03",..: </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  $ CGC_HOSP  : Factor w/ 261 levels "00765384000133",..: </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  $ N_AIH     : Factor w/ 60477 levels "4313102362129",..: </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  $ IDENT     : Factor w/ 2 levels "1","5": </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  $ CEP       : Factor w/ 13493 levels "03315000","04618003",..: </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  $ MUNIC_RES : Factor w/ 574 levels "110020","110140",..: </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  $ NASC      : Factor w/ 25848 levels "19050128","19070106",..: </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  $ SEXO      : Factor w/ 2 levels "1","3": </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  $ UTI_MES_IN: int </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  $ UTI_MES_AN: int </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  $ UTI_MES_AL: int </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  $ UTI_MES_TO: int </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  $ MARCA_UTI : Factor w/ 11 levels "00","01","74",..: </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  $ UTI_INT_IN: int </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  $ UTI_INT_AN: int </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  $ UTI_INT_AL: int </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  $ UTI_INT_TO: int </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  $ DIAR_ACOM : int </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  $ QT_DIARIAS: int </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  $ PROC_SOLIC: Factor w/ 1175 levels "0201010127","0201010135",..: </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  $ PROC_REA  : Factor w/ 1112 levels "0201010127","0201010135",..: </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  $ VAL_SH    : num </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  $ VAL_SP    : num </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  $ VAL_SADT  : num </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  $ VAL_RN    : num </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  $ VAL_ACOMP : num </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  $ VAL_ORTP  : num </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  $ VAL_SANGUE: num </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  $ VAL_SADTSR: num </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  $ VAL_TRANSP: num </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  $ VAL_OBSANG: num </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  $ VAL_PED1AC: num </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  $ VAL_TOT   : num </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  $ VAL_UTI   : num </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  $ US_TOT    : num </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  $ DT_INTER  : Factor w/ 235 levels "20130610","20131001",..: </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  $ DT_SAIDA  : Factor w/ 182 levels "20170801","20170802",..: </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  $ DIAG_PRINC: Factor w/ 3254 levels "A009","A020",..: </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  $ DIAG_SECUN: Factor w/ 1 level "0000": </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  $ COBRANCA  : Factor w/ 26 levels "11","12","14",..: </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  $ NATUREZA  : Factor w/ 1 level "00": </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  $ NAT_JUR   : Factor w/ 13 levels "1023","1104",..: </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  $ GESTAO    : Factor w/ 2 levels "1","2": </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  $ RUBRICA   : int </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  $ IND_VDRL  : Factor w/ 2 levels "0","1": </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  $ MUNIC_MOV : Factor w/ 232 levels "430003","430010",..: </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  $ COD_IDADE : Factor w/ 4 levels "2","3","4","5": </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  $ IDADE     : int </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  $ DIAS_PERM : int </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  $ MORTE     : int </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  $ NACIONAL  : Factor w/ 32 levels "010","020","021",..: </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  $ NUM_PROC  : Factor w/ 0 levels: </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  $ CAR_INT   : Factor w/ 4 levels "01","02","05",..: </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  $ TOT_PT_SP : int </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  $ CPF_AUT   : Factor w/ 0 levels: </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  $ HOMONIMO  : Factor w/ 3 levels "0","1","2": </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  $ NUM_FILHOS: int </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  $ INSTRU    : Factor w/ 5 levels "0","1","2","3",..: </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  $ CID_NOTIF : Factor w/ 1 level "Z302": </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  $ CONTRACEP1: Factor w/ 6 levels "00","06","08",..: </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  $ CONTRACEP2: Factor w/ 6 levels "00","06","08",..: </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  $ GESTRISCO : Factor w/ 2 levels "0","1": </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  $ INSC_PN   : Factor w/ 2396 levels "000000000000",..: </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  $ SEQ_AIH5  : Factor w/ 1 level "000": </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  $ CBOR      : Factor w/ 5 levels "000000","225125",..: </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  $ CNAER     : Factor w/ 2 levels "000","851": </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  $ VINCPREV  : Factor w/ 2 levels "0","1": </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  $ GESTOR_COD: Factor w/ 16 levels "00000","00007",..: </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  $ GESTOR_TP : Factor w/ 2 levels "0","1": </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  $ GESTOR_CPF: Factor w/ 49 levels "000000000000000",..: </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  $ GESTOR_DT : Factor w/ 0 levels: </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  $ CNES      : Factor w/ 277 levels "2223538","2223546",..: </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  $ CNPJ_MANT : Factor w/ 35 levels "03066309000172",..: </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  $ INFEHOSP  : Factor w/ 0 levels: </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  $ CID_ASSO  : Factor w/ 1 level "0000": </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  $ CID_MORTE : Factor w/ 1 level "0000": </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  $ COMPLEX   : Factor w/ 2 levels "02","03": </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  $ FINANC    : Factor w/ 2 levels "04","06": </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  $ FAEC_TP   : Factor w/ 13 levels "040014","040016",..: </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  $ REGCT     : Factor w/ 5 levels "0000","7102",..: </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  $ RACA_COR  : Factor w/ 6 levels "01","02","03",..: </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  $ ETNIA     : Factor w/ 7 levels "0000","0001",..: </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  $ SEQUENCIA : int </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  $ REMESSA   : Factor w/ 63 levels "HE43000001N201801.DTS",..: </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  $ AUD_JUST  : Factor w/ 11 levels "7021087628254",..: </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  $ SIS_JUST  : Factor w/ 20 levels "702108762825496",..: </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  $ VAL_SH_FED: num </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  $ VAL_SP_FED: num </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  $ VAL_SH_GES: num </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  $ VAL_SP_GES: num </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  $ VAL_UCI   : num </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  $ MARCA_UCI : Factor w/ 4 levels "00","01","02",..: </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  $ DIAGSEC1  : Factor w/ 675 levels "A049","A058",..: </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  $ DIAGSEC2  : Factor w/ 92 levels "A158","A419",..: </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  $ DIAGSEC3  : Factor w/ 41 levels "A419","B182",..: </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  $ DIAGSEC4  : Factor w/ 10 levels "A419","A499",..: </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 'data.frame':	459 obs. of  115 variables:</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  $ UF_ZI     : Factor w/ 63 levels "430000","430070",..: 1 60 55 42 1 1 1 15 42 1 ...</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  $ ANO_CMPT  : Factor w/ 1 level "2018": 1 1 1 1 1 1 1 1 1 1 ...</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  $ MES_CMPT  : Factor w/ 1 level "01": 1 1 1 1 1 1 1 1 1 1 ...</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  $ ESPEC     : Factor w/ 12 levels "01","02","03",..: 3 2 1 1 7 3 1 3 1 1 ...</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  $ CGC_HOSP  : Factor w/ 261 levels "00765384000133",..: 104 111 NA 192 83 211 171 88 40 104 ...</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  $ N_AIH     : Factor w/ 60477 levels "4313102362129",..: 26471 57886 6357 39499 25436 10259 2406 23767 41266 7866 ...</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  $ IDENT     : Factor w/ 2 levels "1","5": 1 1 1 1 1 1 1 1 1 1 ...</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  $ CEP       : Factor w/ 13493 levels "03315000","04618003",..: 13451 8635 4404 6011 13008 9738 13065 8100 6174 13332 ...</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  $ MUNIC_RES : Factor w/ 574 levels "110020","110140",..: 226 523 495 261 168 419 427 238 560 223 ...</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  $ NASC      : Factor w/ 25848 levels "19050128","19070106",..: 2855 19158 13297 23675 25758 15121 3265 12653 8468 8017 ...</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  $ SEXO      : Factor w/ 2 levels "1","3": 2 2 2 2 1 2 2 1 2 2 ...</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  $ UTI_MES_IN: int  0 0 0 0 0 0 0 0 0 0 ...</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  $ UTI_MES_AN: int  0 0 0 0 0 0 0 0 0 0 ...</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  $ UTI_MES_AL: int  0 0 0 0 0 0 0 0 0 0 ...</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  $ UTI_MES_TO: int  0 0 0 0 0 6 0 0 0 12 ...</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  $ MARCA_UTI : Factor w/ 11 levels "00","01","74",..: 1 1 1 1 1 4 1 1 1 4 ...</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  $ UTI_INT_IN: int  0 0 0 0 0 0 0 0 0 0 ...</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  $ UTI_INT_AN: int  0 0 0 0 0 0 0 0 0 0 ...</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  $ UTI_INT_AL: int  0 0 0 0 0 0 0 0 0 0 ...</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  $ UTI_INT_TO: int  0 0 0 0 0 0 0 0 0 0 ...</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  $ DIAR_ACOM : int  7 2 0 1 2 0 0 0 0 2 ...</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  $ QT_DIARIAS: int  0 2 1 1 2 8 1 2 11 12 ...</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  $ PROC_SOLIC: Factor w/ 1175 levels "0201010127","0201010135",..: 197 978 657 1045 168 96 530 186 67 584 ...</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  $ PROC_REA  : Factor w/ 1112 levels "0201010127","0201010135",..: 192 924 620 985 164 103 396 182 690 552 ...</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  $ VAL_SH    : num  538 521 478 370 240 ...</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  $ VAL_SP    : num  68.7 276.4 122.4 338 38.8 ...</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  $ VAL_SADT  : num  0 0 0 0 0 0 0 0 0 0 ...</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  $ VAL_RN    : num  0 0 0 0 0 0 0 0 0 0 ...</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  $ VAL_ACOMP : num  0 0 0 0 0 0 0 0 0 0 ...</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  $ VAL_ORTP  : num  0 0 0 0 0 0 0 0 0 0 ...</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  $ VAL_SANGUE: num  0 0 0 0 0 0 0 0 0 0 ...</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  $ VAL_SADTSR: num  0 0 0 0 0 0 0 0 0 0 ...</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  $ VAL_TRANSP: num  0 0 0 0 0 0 0 0 0 0 ...</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  $ VAL_OBSANG: num  0 0 0 0 0 0 0 0 0 0 ...</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  $ VAL_PED1AC: num  0 0 0 0 0 0 0 0 0 0 ...</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  $ VAL_TOT   : num  607 798 601 708 279 ...</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  $ VAL_UTI   : num  0 0 0 0 0 ...</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  $ US_TOT    : num  187 246 185 218 86 ...</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  $ DT_INTER  : Factor w/ 235 levels "20130610","20131001",..: 194 222 195 220 144 152 129 199 213 139 ...</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  $ DT_SAIDA  : Factor w/ 182 levels "20170801","20170802",..: 148 171 143 168 93 112 77 148 171 110 ...</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  $ DIAG_PRINC: Factor w/ 3254 levels "A009","A020",..: 2131 2444 2887 1189 2567 1219 1286 270 328 1766 ...</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  $ DIAG_SECUN: Factor w/ 1 level "0000": 1 1 1 1 1 1 1 1 1 1 ...</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  $ COBRANCA  : Factor w/ 26 levels "11","12","14",..: 2 21 2 2 2 20 1 2 2 20 ...</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  $ NATUREZA  : Factor w/ 1 level "00": 1 1 1 1 1 1 1 1 1 1 ...</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  $ NAT_JUR   : Factor w/ 13 levels "1023","1104",..: 5 13 6 9 13 13 13 13 8 5 ...</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  $ GESTAO    : Factor w/ 2 levels "1","2": 2 1 1 1 2 2 2 1 1 2 ...</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  $ RUBRICA   : int  0 0 0 0 0 0 0 0 0 0 ...</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  $ IND_VDRL  : Factor w/ 2 levels "0","1": 1 1 1 1 1 1 1 1 1 1 ...</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  $ MUNIC_MOV : Factor w/ 232 levels "430003","430010",..: 65 212 195 142 47 150 133 48 142 65 ...</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  $ COD_IDADE : Factor w/ 4 levels "2","3","4","5": 3 3 3 3 1 3 3 3 3 3 ...</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  $ IDADE     : int  79 27 46 10 2 39 78 48 61 62 ...</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  $ DIAS_PERM : int  7 2 1 1 2 13 1 2 11 24 ...</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  $ MORTE     : int  0 0 0 0 0 0 0 0 0 0 ...</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  $ NACIONAL  : Factor w/ 32 levels "010","020","021",..: 1 1 1 1 1 1 1 1 1 1 ...</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  $ NUM_PROC  : Factor w/ 0 levels: NA NA NA NA NA NA NA NA NA NA ...</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  $ CAR_INT   : Factor w/ 4 levels "01","02","05",..: 2 2 1 1 2 2 2 2 2 2 ...</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  $ TOT_PT_SP : int  0 0 0 0 0 0 0 0 0 0 ...</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  $ CPF_AUT   : Factor w/ 0 levels: NA NA NA NA NA NA NA NA NA NA ...</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  $ HOMONIMO  : Factor w/ 3 levels "0","1","2": 1 1 1 1 1 1 1 1 1 1 ...</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  $ NUM_FILHOS: int  0 0 0 0 0 0 0 0 0 0 ...</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  $ INSTRU    : Factor w/ 5 levels "0","1","2","3",..: 1 1 1 1 1 1 1 1 1 1 ...</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  $ CID_NOTIF : Factor w/ 1 level "Z302": NA NA NA NA NA NA NA NA NA NA ...</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  $ CONTRACEP1: Factor w/ 6 levels "00","06","08",..: 1 1 1 1 1 1 1 1 1 1 ...</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  $ CONTRACEP2: Factor w/ 6 levels "00","06","08",..: 1 1 1 1 1 1 1 1 1 1 ...</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  $ GESTRISCO : Factor w/ 2 levels "0","1": 2 2 2 2 2 2 2 2 2 2 ...</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  $ INSC_PN   : Factor w/ 2396 levels "000000000000",..: 1 1780 1 1 1 1 1 1 1 1 ...</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  $ SEQ_AIH5  : Factor w/ 1 level "000": 1 1 1 1 1 1 1 1 1 1 ...</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  $ CBOR      : Factor w/ 5 levels "000000","225125",..: 1 1 1 1 1 1 1 1 1 1 ...</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  $ CNAER     : Factor w/ 2 levels "000","851": 1 1 1 1 1 1 1 1 1 1 ...</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  $ VINCPREV  : Factor w/ 2 levels "0","1": 1 1 1 1 1 1 1 1 1 1 ...</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  $ GESTOR_COD: Factor w/ 16 levels "00000","00007",..: 1 1 1 1 1 1 1 1 1 2 ...</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  $ GESTOR_TP : Factor w/ 2 levels "0","1": 1 1 1 1 1 1 2 1 1 2 ...</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  $ GESTOR_CPF: Factor w/ 49 levels "000000000000000",..: 1 1 1 1 1 1 36 1 1 36 ...</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  $ GESTOR_DT : Factor w/ 0 levels: NA NA NA NA NA NA NA NA NA NA ...</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  $ CNES      : Factor w/ 277 levels "2223538","2223546",..: 236 174 37 77 122 41 129 2 78 236 ...</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  $ CNPJ_MANT : Factor w/ 35 levels "03066309000172",..: NA NA 14 NA NA NA NA NA NA NA ...</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  $ INFEHOSP  : Factor w/ 0 levels: NA NA NA NA NA NA NA NA NA NA ...</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  $ CID_ASSO  : Factor w/ 1 level "0000": 1 1 1 1 1 1 1 1 1 1 ...</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  $ CID_MORTE : Factor w/ 1 level "0000": 1 1 1 1 1 1 1 1 1 1 ...</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  $ COMPLEX   : Factor w/ 2 levels "02","03": 1 1 1 1 1 1 2 2 1 1 ...</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  $ FINANC    : Factor w/ 2 levels "04","06": 2 2 2 2 2 2 2 2 2 2 ...</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  $ FAEC_TP   : Factor w/ 13 levels "040014","040016",..: NA NA NA NA NA NA NA NA NA NA ...</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  $ REGCT     : Factor w/ 5 levels "0000","7102",..: 1 1 1 5 1 1 1 1 4 1 ...</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  $ RACA_COR  : Factor w/ 6 levels "01","02","03",..: 1 1 1 1 6 1 1 1 1 3 ...</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  $ ETNIA     : Factor w/ 7 levels "0000","0001",..: 1 1 1 1 1 1 1 1 1 1 ...</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  $ SEQUENCIA : int  28000 158 36 5774 13434 3408 15626 1630 2869 26760 ...</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  $ REMESSA   : Factor w/ 63 levels "HE43000001N201801.DTS",..: 1 60 55 42 1 1 1 15 42 1 ...</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  $ AUD_JUST  : Factor w/ 11 levels "7021087628254",..: NA NA NA NA NA NA NA NA NA NA ...</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  $ SIS_JUST  : Factor w/ 20 levels "702108762825496",..: NA NA NA NA NA NA NA NA NA NA ...</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  $ VAL_SH_FED: num  0 0 0 0 0 0 0 0 0 0 ...</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  $ VAL_SP_FED: num  0 0 0 0 0 0 0 0 0 0 ...</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  $ VAL_SH_GES: num  0 0 0 0 0 0 0 0 0 0 ...</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  $ VAL_SP_GES: num  0 0 0 0 0 0 0 0 0 0 ...</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  $ VAL_UCI   : num  0 0 0 0 0 0 0 0 0 0 ...</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  $ MARCA_UCI : Factor w/ 4 levels "00","01","02",..: 1 1 1 1 1 1 1 1 1 1 ...</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  $ DIAGSEC1  : Factor w/ 675 levels "A049","A058",..: NA NA 523 NA NA NA NA NA NA NA ...</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  $ DIAGSEC2  : Factor w/ 92 levels "A158","A419",..: NA NA NA NA NA NA NA NA NA NA ...</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  $ DIAGSEC3  : Factor w/ 41 levels "A419","B182",..: NA NA NA NA NA NA NA NA NA NA ...</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  $ DIAGSEC4  : Factor w/ 10 levels "A419","A499",..: NA NA NA NA NA NA NA NA NA NA ...</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   [list output truncated]</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co">## Acrescentar variáveis da AIH ao banco com as CSAP</span></span></span>
@@ -1003,7 +1001,6 @@
 <span class="r-out co"><span class="r-pr">#&gt;</span>  [6] "idade"      "fxetar.det" "fxetar5"    "csap"       "grupo"     </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [11] "cid"        "proc.rea"   "data.inter" "data.saida" "cep"       </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [16] "cnes"       "RACA_COR"   "INSTRU"    </span>
-<span class="r-in"><span></span></span>
 <span class="r-in"><span></span></span>
 </code></pre></div>
     </div>

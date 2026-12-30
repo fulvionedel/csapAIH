@@ -57,3 +57,64 @@ Técnico Operacional do Sistema. Ministério da Saúde: Brasília, 2015.
 
 [`csapAIH`](https://fulvionedel.github.io/csapAIH/reference/csapAIH.md)
 [`partos`](https://fulvionedel.github.io/csapAIH/reference/partos.md)
+
+## Examples
+
+``` r
+# Atributo "resumo" da operação
+proc.obst(aih500) |> attr("resumo")
+#> Importados 500 registros.
+#> Excluídos   61 (12.2%) registros de procedimentos obstétricos.
+#> Exportados 439 (87.8%) registros.
+#>                                                  Freq. Perc.
+#> Registros no banco original                        500 100.0
+#> Registros de procedimentos obstétricos excluídos    61  12.2
+#> Registros no banco final exportado                 439  87.8
+# Nº de linhas e colunas em "aih500":
+c(linhas = nrow(aih500), colunas = ncol(aih500))
+#>  linhas colunas 
+#>     500     113 
+# Nº de linhas e colunas em "aih500" após a operação padrão de 'proc.obst'
+# i.e., "exclude":
+c(linhas = nrow(proc.obst(aih500)), colunas = ncol(proc.obst(aih500)))
+#> Importados 500 registros.
+#> Excluídos   61 (12.2%) registros de procedimentos obstétricos.
+#> Exportados 439 (87.8%) registros.
+#> Importados 500 registros.
+#> Excluídos   61 (12.2%) registros de procedimentos obstétricos.
+#> Exportados 439 (87.8%) registros.
+#>  linhas colunas 
+#>     439     113 
+# Nº de linhas e colunas em "aih500" "procobst.action = 'extract'":
+c(linhas = nrow(proc.obst(aih500, procobst.action = "extract")),
+  colunas = ncol(proc.obst(aih500, procobst.action = "extract")))
+#> Importados 500 registros.
+#> Exportados  61 (12.2%) registros de procedimentos obstétricos.
+#> Importados 500 registros.
+#> Exportados  61 (12.2%) registros de procedimentos obstétricos.
+#>  linhas colunas 
+#>      61     113 
+# Quando procobst.action = "identify", nenhum registro é excluído e é
+# acrescentada uma variável
+identificar <- proc.obst(aih500, procobst.action = "identify")
+#> Importados 500 registros.
+c(linhas = nrow (identificar), colunas = ncol(identificar))
+#>  linhas colunas 
+#>     500     114 
+identificar[1:3, c(24,114)]
+#>     PROC_REA procobst
+#> 1 0305020056      não
+#> 2 0411010034      sim
+#> 3 0408020393      não
+table(identificar$procobst)
+#> 
+#> sim não 
+#>  61 439 
+# Se quiser em inglês :B
+proc.obst(aih500, procobst.action = "identify", language = "en")$procobst |>
+ table()
+#> Read     500 records.
+#> 
+#> yes  no 
+#>  61 439 
+```

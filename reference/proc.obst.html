@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">csapAIH</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.5</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.5.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -80,6 +80,67 @@
     <div class="dont-index"><p><code><a href="csapAIH.html">csapAIH</a></code> <code><a href="partos.html">partos</a></code></p></div>
     </div>
 
+    <div class="section level2">
+    <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># Atributo "resumo" da operação</span></span></span>
+<span class="r-in"><span><span class="fu">proc.obst</span><span class="op">(</span><span class="va">aih500</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rdrr.io/r/base/attr.html" class="external-link">attr</a></span><span class="op">(</span><span class="st">"resumo"</span><span class="op">)</span></span></span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Importados 500 registros.</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Excluídos   61 (12.2%) registros de procedimentos obstétricos.</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Exportados 439 (87.8%) registros.</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>                                                  Freq. Perc.</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Registros no banco original                        500 100.0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Registros de procedimentos obstétricos excluídos    61  12.2</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Registros no banco final exportado                 439  87.8</span>
+<span class="r-in"><span><span class="co"># Nº de linhas e colunas em "aih500":</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>linhas <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">aih500</span><span class="op">)</span>, colunas <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">ncol</a></span><span class="op">(</span><span class="va">aih500</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  linhas colunas </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     500     113 </span>
+<span class="r-in"><span><span class="co"># Nº de linhas e colunas em "aih500" após a operação padrão de 'proc.obst'</span></span></span>
+<span class="r-in"><span><span class="co"># i.e., "exclude":</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>linhas <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="fu">proc.obst</span><span class="op">(</span><span class="va">aih500</span><span class="op">)</span><span class="op">)</span>, colunas <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">ncol</a></span><span class="op">(</span><span class="fu">proc.obst</span><span class="op">(</span><span class="va">aih500</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Importados 500 registros.</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Excluídos   61 (12.2%) registros de procedimentos obstétricos.</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Exportados 439 (87.8%) registros.</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Importados 500 registros.</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Excluídos   61 (12.2%) registros de procedimentos obstétricos.</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Exportados 439 (87.8%) registros.</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  linhas colunas </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     439     113 </span>
+<span class="r-in"><span><span class="co"># Nº de linhas e colunas em "aih500" "procobst.action = 'extract'":</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>linhas <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="fu">proc.obst</span><span class="op">(</span><span class="va">aih500</span>, procobst.action <span class="op">=</span> <span class="st">"extract"</span><span class="op">)</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span>  colunas <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">ncol</a></span><span class="op">(</span><span class="fu">proc.obst</span><span class="op">(</span><span class="va">aih500</span>, procobst.action <span class="op">=</span> <span class="st">"extract"</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Importados 500 registros.</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Exportados  61 (12.2%) registros de procedimentos obstétricos.</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Importados 500 registros.</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Exportados  61 (12.2%) registros de procedimentos obstétricos.</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  linhas colunas </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>      61     113 </span>
+<span class="r-in"><span><span class="co"># Quando procobst.action = "identify", nenhum registro é excluído e é</span></span></span>
+<span class="r-in"><span><span class="co"># acrescentada uma variável</span></span></span>
+<span class="r-in"><span><span class="va">identificar</span> <span class="op">&lt;-</span> <span class="fu">proc.obst</span><span class="op">(</span><span class="va">aih500</span>, procobst.action <span class="op">=</span> <span class="st">"identify"</span><span class="op">)</span></span></span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Importados 500 registros.</span>
+<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>linhas <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span> <span class="op">(</span><span class="va">identificar</span><span class="op">)</span>, colunas <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">ncol</a></span><span class="op">(</span><span class="va">identificar</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  linhas colunas </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     500     114 </span>
+<span class="r-in"><span><span class="va">identificar</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">3</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">24</span>,<span class="fl">114</span><span class="op">)</span><span class="op">]</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     PROC_REA procobst</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1 0305020056      não</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2 0411010034      sim</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3 0408020393      não</span>
+<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/table.html" class="external-link">table</a></span><span class="op">(</span><span class="va">identificar</span><span class="op">$</span><span class="va">procobst</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> sim não </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  61 439 </span>
+<span class="r-in"><span><span class="co"># Se quiser em inglês :B</span></span></span>
+<span class="r-in"><span><span class="fu">proc.obst</span><span class="op">(</span><span class="va">aih500</span>, procobst.action <span class="op">=</span> <span class="st">"identify"</span>, language <span class="op">=</span> <span class="st">"en"</span><span class="op">)</span><span class="op">$</span><span class="va">procobst</span> <span class="op">|&gt;</span></span></span>
+<span class="r-in"><span> <span class="fu"><a href="https://rdrr.io/r/base/table.html" class="external-link">table</a></span><span class="op">(</span><span class="op">)</span></span></span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Read     500 records.</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> yes  no </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  61 439 </span>
+<span class="r-in"><span></span></span>
+</code></pre></div>
+    </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside></div>
 

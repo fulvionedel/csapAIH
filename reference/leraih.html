@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">csapAIH</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.5</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.5.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -46,9 +46,12 @@
     <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">leraih</span><span class="op">(</span></span>
 <span>  <span class="va">x</span>,</span>
 <span>  arquivo <span class="op">=</span> <span class="cn">TRUE</span>,</span>
-<span>  procobst.rm <span class="op">=</span> <span class="cn">TRUE</span>,</span>
-<span>  parto.rm <span class="op">=</span> <span class="cn">TRUE</span>,</span>
-<span>  longa.rm <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  sep <span class="op">=</span> <span class="st">","</span>,</span>
+<span>  procobst.rm <span class="op">=</span> <span class="cn">FALSE</span>,</span>
+<span>  parto.rm <span class="op">=</span> <span class="cn">FALSE</span>,</span>
+<span>  longa.rm <span class="op">=</span> <span class="cn">FALSE</span>,</span>
+<span>  cep <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  cnes <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  vars <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  <span class="va">...</span></span>
 <span><span class="op">)</span></span></code></pre></div>
@@ -66,33 +69,45 @@
 <dd><p>x é um arquivo de dados? Padrão é <code>TRUE</code>.</p></dd>
 
 
+<dt id="arg-sep">sep<a class="anchor" aria-label="anchor" href="#arg-sep"></a></dt>
+<dd><p>usado para a leitura de arquivos da AIH em formato CSV; pode ser ";" para arquivos separados por ponto-e-vírgula e com vírgula como separador decimal, ou "," para arquivos separados por vírgula e com ponto como separador decimal.</p></dd>
+
+
 <dt id="arg-procobst-rm">procobst.rm<a class="anchor" aria-label="anchor" href="#arg-procobst-rm"></a></dt>
-<dd><p>As internações para procedimentos obstétricos devem ser excluídas? Padrão é <code>TRUE</code>. V. details.</p></dd>
+<dd><p>As internações para procedimentos obstétricos devem ser excluídas? Padrão é <code>TRUE</code>. v. details.</p></dd>
 
 
 <dt id="arg-parto-rm">parto.rm<a class="anchor" aria-label="anchor" href="#arg-parto-rm"></a></dt>
-<dd><p><code>TRUE</code> (padrão) exclui as internações por parto (<code>ver detalhes</code>);</p></dd>
+<dd><p><code>TRUE</code> (padrão) exclui as internações por parto (<code>v. detalhes</code>);</p></dd>
 
 
 <dt id="arg-longa-rm">longa.rm<a class="anchor" aria-label="anchor" href="#arg-longa-rm"></a></dt>
-<dd><p>As internações de longa permanência (tipo 5) devem ser excluídas? Padrão é <code>TRUE</code>. V. details.</p></dd>
+<dd><p>As internações de longa permanência (tipo 5) devem ser excluídas? Padrão é <code>TRUE</code>. v. details.</p></dd>
+
+
+<dt id="arg-cep">cep<a class="anchor" aria-label="anchor" href="#arg-cep"></a></dt>
+<dd><p>argumento lógico; <code>TRUE</code> (padrão) inclui no banco o Código de Endereçamento Postal do indivíduo.</p></dd>
+
+
+<dt id="arg-cnes">cnes<a class="anchor" aria-label="anchor" href="#arg-cnes"></a></dt>
+<dd><p>argumento lógico; <code>TRUE</code> (padrão) inclui no banco o nº do hospital no Cadastro Nacional de Estabelecimentos de Saúde.</p></dd>
 
 
 <dt id="arg-vars">vars<a class="anchor" aria-label="anchor" href="#arg-vars"></a></dt>
-<dd><p>Variáveis da AIH para seleção. O padrão (<code>vars = NULL</code>), seleciona o conjunto usado em <code><a href="csapAIH.html">csapAIH</a></code>. V. details.</p></dd>
+<dd><p>Variáveis da AIH para seleção. O padrão (<code>vars = NULL</code>), seleciona o conjunto usado em <code><a href="csapAIH.html">csapAIH</a></code>. v. details.</p></dd>
 
 
 <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
-<dd><p>outros parâmetros das funções utilizadas</p></dd>
+<dd><p>outros parâmetros das funções utilizadas para a leitura de arquivos.</p></dd>
 
 </dl></div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
 
-<ul><li><p>x pode ser:</p><ol><li><p>um arquivo de dados armazenado num diretório;</p></li>
-<li><p>um banco de dados, ou um vetor da classe <code>factor</code> presente como objeto no espaço de trabalho do R, em que uma das variáveis, ou o vetor, contenha códigos da CID-10.</p></li>
-</ol><p>Se for um arquivo, o nome deve ser escrito entre aspas e com a extensão do arquivo (DBC, DBF ou CSV, em minúsculas ou maiúsculas). Se não estiver no diretório de trabalho ativo, seu nome deve ser precedido pelo caminho (path) até o diretório de armazenamento. Se estiver em outro formato, podem-se usar os argumentos da função <code><a href="https://rdrr.io/r/utils/read.table.html" class="external-link">read.table</a></code> para leitura dos dados.</p></li>
-<li><p><code>procbst.rm</code> TRUE (padrão) exclui as internações por procedimentos relacionados ao parto ou abortamento. São excluídas as internações pelos seguintes procedimentos obstétricos, independente do diagnóstico principal de internação (variável `DIAGPRINC`):</p><ul><li><p>0310010012  ASSISTENCIA AO PARTO S/ DISTOCIA</p></li>
+<ul><li><p>x pode ser:</p><ol><li><p>um arquivo de dados (RD*) armazenado num diretório;</p></li>
+<li><p>um banco de dados presente como objeto no espaço de trabalho do R, com a estrutura dos arquivos da AIH e pelo menos com as variáveis da "lista mínima" do argumento <code>vars</code>.</p></li>
+</ol><p>Se for um arquivo, o nome deve ser escrito entre aspas e com a extensão do arquivo (DBC, DBF ou CSV, em minúsculas ou maiúsculas). Se não estiver no diretório de trabalho ativo, seu nome deve ser precedido pelo caminho (path) até o diretório de armazenamento. Se estiver em outro formato, podem-se usar os argumentos da função <code><a href="https://rdrr.io/r/utils/read.table.html" class="external-link">read.table</a></code> para tentar a leitura dos dados.</p></li>
+<li><p><code>procbst.rm</code> TRUE (padrão) exclui as internações por procedimentos relacionados ao parto ou abortamento. São excluídas as internações pelos seguintes procedimentos obstétricos registrados na variável <code>PROC_REA</code>, independente do diagnóstico principal de internação:</p><ul><li><p>0310010012  ASSISTENCIA AO PARTO S/ DISTOCIA</p></li>
 <li><p>0310010020  ATENDIMENTO AO RECÉM-NASCIDO EM SALA DE PARTO</p></li>
 <li><p>0310010039  PARTO NORMAL</p></li>
 <li><p>0310010047  PARTO NORMAL EM GESTAÇÃO DE ALTO RISCO</p></li>
@@ -103,7 +118,7 @@
 <li><p>0411020013  CURETAGEM PÓS-ABORTAMENTO / PUERPERAL</p></li>
 <li><p>0411020021  EMBRIOTOMIA</p></li>
 </ul></li>
-<li><p><code>parto.rm </code> TRUE (padrão) exclui as internações por parto pelo campo diagnóstico, independente do procedimento. São excluídas as internações com os seguintes diagnósticos (CID-10):</p><ul><li><p>O80 Parto único espontâneo</p></li>
+<li><p><code>parto.rm </code> TRUE (padrão) exclui as internações por parto pelo campo diagnóstico (variável <code>DIAG_PRINC</code>), independente do procedimento. São excluídas as internações com os seguintes diagnósticos (CID-10):</p><ul><li><p>O80 Parto único espontâneo</p></li>
 <li><p>O81 Parto único por fórceps ou vácuo-extrator</p></li>
 <li><p>O82 Parto único por cesariana</p></li>
 <li><p>O83 Outros tipos de parto único assistido</p></li>
@@ -114,50 +129,90 @@
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
-    <div class="dont-index"><p><code><a href="proc.obst.html">proc.obst</a></code> <code><a href="partos.html">partos</a></code></p></div>
+    <div class="dont-index"><p><code><a href="https://rdrr.io/r/utils/read.table.html" class="external-link">read.table</a></code>, <code><a href="https://rdrr.io/r/utils/read.table.html" class="external-link">read.csv</a></code>, <code><a href="https://rdrr.io/pkg/read.dbc/man/read.dbc.html" class="external-link">read.dbc</a></code>,
+  <code><a href="proc.obst.html">proc.obst</a></code> <code><a href="partos.html">partos</a></code></p></div>
     </div>
 
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="fu">leraih</span><span class="op">(</span><span class="va">aih500</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="op">)</span></span></span>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="fu">leraih</span><span class="op">(</span><span class="va">aih500</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="fl">2</span><span class="op">)</span></span></span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Importados 500 registros.</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> Excluídos 62 (12,4%) registros de procedimentos obstétricos.</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> Excluídos 3 (0,6%) registros de AIH de longa permanência.</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> Exportados 435 (87%) registros.</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   MUNIC_RES IDADE SEXO DIAG_PRINC   PROC_REA   DT_INTER   DT_SAIDA</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1    430720    79  fem       N189 0305020056 2017-12-21 2017-12-28</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3    432000    46  fem       S423 0408020393 2017-12-22 2017-12-23</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4    430920    10  fem       H938 0415010012 2018-01-16 2018-01-17</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5    430490     0 masc       P584 0303160047 2017-11-01 2017-11-03</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 6    431560    39  fem       I200 0303060280 2017-11-09 2017-11-22</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 7    431620    78  fem       I442 0406010650 2017-10-17 2017-10-18</span>
-<span class="r-in"><span><span class="fu">leraih</span><span class="op">(</span><span class="va">aih500</span>, procobst.rm <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="op">)</span></span></span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Gravados 500 (100,0%) registros.</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>            n.aih munres munint data.inter data.saida   sexo       nasc    cid</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>           &lt;fctr&gt; &lt;fctr&gt; &lt;fctr&gt;     &lt;Date&gt;     &lt;Date&gt; &lt;fctr&gt;     &lt;Date&gt; &lt;char&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1: 4317109123778 430720 430700 2017-12-21 2017-12-28    fem 1938-01-27   N189</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2: 4318100708361 432145 432145 2018-01-18 2018-01-20    fem 1990-11-10   O689</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    idade</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    &lt;num&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1:    79</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2:    27</span>
+<span class="r-in"><span><span class="fu">leraih</span><span class="op">(</span><span class="va">aih500</span>, procobst.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="fl">2</span><span class="op">)</span></span></span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Importados 500 registros.</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> Excluídos 41 (8,2%) registros de parto.</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> Excluídos 3 (0,6%) registros de AIH de longa permanência.</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> Exportados 456 (91,2%) registros.</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   MUNIC_RES IDADE SEXO DIAG_PRINC   PROC_REA   DT_INTER   DT_SAIDA</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1    430720    79  fem       N189 0305020056 2017-12-21 2017-12-28</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2    432145    27  fem       O689 0411010034 2018-01-18 2018-01-20</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3    432000    46  fem       S423 0408020393 2017-12-22 2017-12-23</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4    430920    10  fem       H938 0415010012 2018-01-16 2018-01-17</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5    430490     0 masc       P584 0303160047 2017-11-01 2017-11-03</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 6    431560    39  fem       I200 0303060280 2017-11-09 2017-11-22</span>
-<span class="r-in"><span><span class="fu">leraih</span><span class="op">(</span><span class="va">aih500</span>, parto.rm <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="op">)</span></span></span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Excluídos 61  (12,2%) registros de partos e outros procedimentos obstétricos.</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Gravados 439 (87,8%) registros.</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>            n.aih munres munint data.inter data.saida   sexo       nasc    cid</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>           &lt;fctr&gt; &lt;fctr&gt; &lt;fctr&gt;     &lt;Date&gt;     &lt;Date&gt; &lt;fctr&gt;     &lt;Date&gt; &lt;char&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1: 4317109123778 430720 430700 2017-12-21 2017-12-28    fem 1938-01-27   N189</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2: 4317107038640 432000 432000 2017-12-22 2017-12-23    fem 1971-10-20   S423</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    idade</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    &lt;num&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1:    79</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2:    46</span>
+<span class="r-in"><span><span class="fu">leraih</span><span class="op">(</span><span class="va">aih500</span>, parto.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="fl">2</span><span class="op">)</span></span></span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Importados 500 registros.</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> Excluídos 61 (12,2%) registros de procedimentos obstétricos.</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> Excluídos 3 (0,6%) registros de AIH de longa permanência.</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> Exportados 436 (87,2%) registros.</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   MUNIC_RES IDADE SEXO DIAG_PRINC   PROC_REA   DT_INTER   DT_SAIDA</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1    430720    79  fem       N189 0305020056 2017-12-21 2017-12-28</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3    432000    46  fem       S423 0408020393 2017-12-22 2017-12-23</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4    430920    10  fem       H938 0415010012 2018-01-16 2018-01-17</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5    430490     0 masc       P584 0303160047 2017-11-01 2017-11-03</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 6    431560    39  fem       I200 0303060280 2017-11-09 2017-11-22</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 7    431620    78  fem       I442 0406010650 2017-10-17 2017-10-18</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Excluídos 41  (8,2%) registros com CID de parto.</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Gravados 459 (91,8%) registros.</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>            n.aih munres munint data.inter data.saida   sexo       nasc    cid</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>           &lt;fctr&gt; &lt;fctr&gt; &lt;fctr&gt;     &lt;Date&gt;     &lt;Date&gt; &lt;fctr&gt;     &lt;Date&gt; &lt;char&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1: 4317109123778 430720 430700 2017-12-21 2017-12-28    fem 1938-01-27   N189</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2: 4318100708361 432145 432145 2018-01-18 2018-01-20    fem 1990-11-10   O689</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    idade</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    &lt;num&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1:    79</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2:    27</span>
+<span class="r-in"><span><span class="fu">leraih</span><span class="op">(</span><span class="va">aih500</span>, vars <span class="op">=</span> <span class="st">"RACA_COR"</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="fl">2</span><span class="op">)</span></span></span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Importados 500 registros.</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Gravados 500 (100,0%) registros.</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    munres data.inter   sexo    cid raca_cor idade</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    &lt;fctr&gt;     &lt;Date&gt; &lt;fctr&gt; &lt;char&gt;   &lt;fctr&gt; &lt;num&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1: 430720 2017-12-21    fem   N189       01    79</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2: 432145 2018-01-18    fem   O689       01    27</span>
+<span class="r-in"><span><span class="fu">leraih</span><span class="op">(</span><span class="va">aih500</span>, vars <span class="op">=</span> <span class="st">"pessoa"</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="fl">2</span><span class="op">)</span></span></span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Importados 500 registros.</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Gravados 500 (100,0%) registros.</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>            n.aih munres munint data.inter data.saida   sexo       nasc    cid</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>           &lt;fctr&gt; &lt;fctr&gt; &lt;fctr&gt;     &lt;Date&gt;     &lt;Date&gt; &lt;fctr&gt;     &lt;Date&gt; &lt;char&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1: 4317109123778 430720 430700 2017-12-21 2017-12-28    fem 1938-01-27   N189</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2: 4318100708361 432145 432145 2018-01-18 2018-01-20    fem 1990-11-10   O689</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    instru raca_cor  etnia idade</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    &lt;fctr&gt;   &lt;fctr&gt; &lt;fctr&gt; &lt;num&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1:      0       01   0000    79</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2:      0       01   0000    27</span>
+<span class="r-in"><span><span class="fu">leraih</span><span class="op">(</span><span class="va">aih500</span>, vars <span class="op">=</span> <span class="st">"custo"</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="fl">2</span><span class="op">)</span></span></span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Importados 500 registros.</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Gravados 500 (100,0%) registros.</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>            n.aih munres munint data.inter data.saida   sexo       nasc    cid</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>           &lt;fctr&gt; &lt;fctr&gt; &lt;fctr&gt;     &lt;Date&gt;     &lt;Date&gt; &lt;fctr&gt;     &lt;Date&gt; &lt;char&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1: 4317109123778 430720 430700 2017-12-21 2017-12-28    fem 1938-01-27   N189</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2: 4318100708361 432145 432145 2018-01-18 2018-01-20    fem 1990-11-10   O689</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    VAL_SH VAL_SP VAL_SADT VAL_RN VAL_ACOMP VAL_ORTP VAL_SANGUE VAL_SADTSR</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     &lt;num&gt;  &lt;num&gt;    &lt;num&gt;  &lt;num&gt;     &lt;num&gt;    &lt;num&gt;      &lt;num&gt;      &lt;num&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1: 538.38  68.72        0      0         0        0          0          0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2: 521.48 276.43        0      0         0        0          0          0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    VAL_TRANSP VAL_OBSANG VAL_PED1AC VAL_TOT VAL_UTI VAL_SH_FED VAL_SP_FED</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>         &lt;num&gt;      &lt;num&gt;      &lt;num&gt;   &lt;num&gt;   &lt;num&gt;      &lt;num&gt;      &lt;num&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1:          0          0          0  607.10       0          0          0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2:          0          0          0  797.91       0          0          0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    VAL_SH_GES VAL_SP_GES VAL_UCI idade</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>         &lt;num&gt;      &lt;num&gt;   &lt;num&gt; &lt;num&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1:          0          0       0    79</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2:          0          0       0    27</span>
 <span class="r-in"><span><span class="kw">if</span> <span class="op">(</span><span class="cn">FALSE</span><span class="op">)</span> <span class="op">{</span> <span class="co"># \dontrun{</span></span></span>
-<span class="r-in"><span><span class="fu">leraih</span><span class="op">(</span><span class="st">"data-raw/RDRS1801.dbc"</span>, vars <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"DIAG_PRINC"</span>, <span class="st">"SEXO"</span>, <span class="st">"IDADE"</span>, <span class="st">"MUNIC_RES"</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="fu">leraih</span><span class="op">(</span><span class="st">"data-raw/RDRS1801.dbf"</span>, vars <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"DIAG_PRINC"</span>, <span class="st">"SEXO"</span>, <span class="st">"IDADE"</span>, <span class="st">"COD_IDADE"</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu">leraih</span><span class="op">(</span><span class="st">"data-raw/RDRS1801.csv"</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="fl">2</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu">leraih</span><span class="op">(</span><span class="st">"data-raw/RDRS1801.dbc"</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="fl">2</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu">leraih</span><span class="op">(</span><span class="st">"data-raw/RDRS1801.dbf"</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="fl">2</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu">leraih</span><span class="op">(</span><span class="st">"data-raw/RDRS1801.dbc"</span>, procobst.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="fl">2</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu">leraih</span><span class="op">(</span><span class="st">"data-raw/RDRS1801.dbc"</span>, cep <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="fl">2</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="op">}</span> <span class="co"># }</span></span></span>
 <span class="r-in"><span></span></span>
 </code></pre></div>
