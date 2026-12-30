@@ -4,12 +4,14 @@
 \alias{adinomes}
 \title{Adiciona o nome dos grupos}
 \usage{
-adinomes(x, lista = "MS")
+adinomes(x, lista = "MS", lang = "pt.ca")
 }
 \arguments{
 \item{x}{Banco de dados.}
 
 \item{lista}{Lista CSAP a ser utilizada. O padrão é "MS" (v. \code{\link{nomesgruposCSAP}}).}
+
+\item{lang}{idioma em que se apresentam os nomes dos grupos; pode ser: "pt.ca" (default) para nomes em português com acentos; "pt.sa" para nomes em português sem acentos; "en" para nomes em inglês; ou "es" para nomes em castelhano.}
 }
 \description{
 Acrescenta uma variável com o nome dos grupos de causa segundo a lista selecionada ("MS" ou "Alfradique") a um banco de dados resultante da função \code{\link{csapAIH}} ou que contenha uma variável de nome "grupo" com os grupos nomeados segundo aquela função ("g01", ...)
@@ -20,4 +22,5 @@ Define como missing os não-CSAP
 \examples{
 data("aih100")
 adinomes(csapAIH(aih100))[1:5, 9:11]
+
 }

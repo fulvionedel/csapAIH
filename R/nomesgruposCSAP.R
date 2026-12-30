@@ -1,6 +1,5 @@
 #' @title Nomes dos grupos de causa da Lista Brasileira de Condições Sensíveis à Atenção Primária
 #' @aliases nomesgruposCSAP
-#' @family csapAIH
 #'
 #' @description Lista os grupos de causa da Lista Brasileira de Condições Sensíveis à Atenção Primária, segundo a Portaria do Ministério da Saúde do Brasil, com 19 grupos, ou segundo a publicação em Alfradique et al. (2009), com 20 grupos. Facilita a inclusão ddo grupo de causa como uma variável de um banco de dados. O texto pode ser apresentado em português, espanhol ou inglês.
 #'
@@ -256,18 +255,28 @@ nomesgruposCSAP <- function(lista = "MS", lang = "pt.ca", classe = "vetor", numg
 #' Acrescenta uma variável com o nome dos grupos de causa segundo a lista selecionada ("MS" ou "Alfradique") a um banco de dados resultante da função \code{\link{csapAIH}} ou que contenha uma variável de nome "grupo" com os grupos nomeados segundo aquela função ("g01", ...)
 #' @param x Banco de dados.
 #' @param lista Lista CSAP a ser utilizada. O padrão é "MS" (v. \code{\link{nomesgruposCSAP}}).
+#' @param lang idioma em que se apresentam os nomes dos grupos; pode ser: "pt.ca" (default) para nomes em português com acentos; "pt.sa" para nomes em português sem acentos; "en" para nomes em inglês; ou "es" para nomes em castelhano.
+#'
 #' @details
 #' Define como missing os não-CSAP
+#'
 #' @examples
 #' data("aih100")
 #' adinomes(csapAIH(aih100))[1:5, 9:11]
-#
-# @importFrom dplyr left_join
+#'
+#' @importFrom dplyr left_join relocate
+#'
 #' @export
-adinomes <- function(x, lista = "MS") {
+#'
+adinomes <- function(x, lista = "MS", lang = "pt.ca") {
   nomegrupo <- grupo <- NULL
-  lista = lista
+  lista <- lista
+  if (lang == "pt.sa") naocsap <- "nao-CSAP" else
+    if (lang %in% c("en", "es")) naocsap <- "No-CSAP" else
+      naocsap <- "N\U00E3o-CSAP"
+
   x <- dplyr::left_join(x, nomesgruposCSAP(lista = lista, classe = "data.frame")) |>
     dplyr::relocate(nomegrupo, .after = grupo)
+  x$nomegrupo <- ifelse(is.na(x$nomegrupo), naocsap, x$nomegrupo)
   x
 }
