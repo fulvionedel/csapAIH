@@ -78,7 +78,7 @@ if (FALSE) { # \dontrun{
 df <- read.dbc::read.dbc("rdrs1801.dbc")
 idades <- idadeSUS(df)
 str(idades)
-summarise(idades)
+summary(idades)
 } # }
 
 data("aih100")
@@ -89,8 +89,15 @@ str(idades)
 #>   ..- attr(*, "comment")= chr "em anos completos"
 #>  $ fxetar.det: Factor w/ 26 levels "<1ano"," 1ano",..: 25 15 19 5 1 17 25 19 22 22 ...
 #>  $ fxetar5   : Factor w/ 17 levels "0-4","5-9","10-14",..: 16 6 10 3 1 8 16 10 13 13 ...
-summarise(idades)
-#> Error in summarise(idades): could not find function "summarise"
+summary(idades)
+#>      idade         fxetar.det    fxetar5  
+#>  Min.   : 0.00   20-24  : 9   20-24  : 9  
+#>  1st Qu.:26.50   40-44  : 9   40-44  : 9  
+#>  Median :42.50   75-79  : 9   75-79  : 9  
+#>  Mean   :44.25   25-29  : 8   25-29  : 8  
+#>  3rd Qu.:63.50   30-34  : 7   30-34  : 7  
+#>  Max.   :88.00   35-39  : 6   15-19  : 6  
+#>                  (Other):52   (Other):52  
 
 # Mortalidade
 # ----------------

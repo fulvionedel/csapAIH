@@ -82,7 +82,7 @@
 <span class="r-in"><span><span class="va">df</span> <span class="op">&lt;-</span> <span class="fu">read.dbc</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/read.dbc/man/read.dbc.html" class="external-link">read.dbc</a></span><span class="op">(</span><span class="st">"rdrs1801.dbc"</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">idades</span> <span class="op">&lt;-</span> <span class="fu">idadeSUS</span><span class="op">(</span><span class="va">df</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/utils/str.html" class="external-link">str</a></span><span class="op">(</span><span class="va">idades</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="fu">summarise</span><span class="op">(</span><span class="va">idades</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">idades</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="op">}</span> <span class="co"># }</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/utils/data.html" class="external-link">data</a></span><span class="op">(</span><span class="st">"aih100"</span><span class="op">)</span></span></span>
@@ -93,8 +93,15 @@
 <span class="r-out co"><span class="r-pr">#&gt;</span>   ..- attr(*, "comment")= chr "em anos completos"</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  $ fxetar.det: Factor w/ 26 levels "&lt;1ano"," 1ano",..: 25 15 19 5 1 17 25 19 22 22 ...</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  $ fxetar5   : Factor w/ 17 levels "0-4","5-9","10-14",..: 16 6 10 3 1 8 16 10 13 13 ...</span>
-<span class="r-in"><span><span class="fu">summarise</span><span class="op">(</span><span class="va">idades</span><span class="op">)</span></span></span>
-<span class="r-err co"><span class="r-pr">#&gt;</span> <span class="error">Error in summarise(idades):</span> could not find function "summarise"</span>
+<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">idades</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>      idade         fxetar.det    fxetar5  </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  Min.   : 0.00   20-24  : 9   20-24  : 9  </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  1st Qu.:26.50   40-44  : 9   40-44  : 9  </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  Median :42.50   75-79  : 9   75-79  : 9  </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  Mean   :44.25   25-29  : 8   25-29  : 8  </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  3rd Qu.:63.50   30-34  : 7   30-34  : 7  </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  Max.   :88.00   35-39  : 6   15-19  : 6  </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>                  (Other):52   (Other):52  </span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Mortalidade</span></span></span>
 <span class="r-in"><span><span class="co"># ----------------</span></span></span>
