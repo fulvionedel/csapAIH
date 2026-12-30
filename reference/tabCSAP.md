@@ -80,12 +80,6 @@ www.paho.org/hq/index.php?option=com_docman&task=doc_download&gid=23052&Itemid=2
 [`csapAIH`](https://fulvionedel.github.io/csapAIH/reference/csapAIH.md),
 [`nomesgruposCSAP`](https://fulvionedel.github.io/csapAIH/reference/nomesgruposCSAP.md)
 
-Other csapAIH:
-[`descreveCSAP()`](https://fulvionedel.github.io/csapAIH/reference/descreveCSAP.md),
-[`desenhaCSAP()`](https://fulvionedel.github.io/csapAIH/reference/desenhaCSAP.md),
-`fetchcsap.healthbR()`, `fetchcsap2()`,
-[`nomesgruposCSAP()`](https://fulvionedel.github.io/csapAIH/reference/nomesgruposCSAP.md)
-
 ## Examples
 
 ``` r
