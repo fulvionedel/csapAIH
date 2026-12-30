@@ -19,12 +19,16 @@ export(proc.obst)
 export(tabCSAP)
 export(ufbr)
 importFrom(data.table,
-  `:=`,
-  setDT
+  ":=",
+  fread,
+  is.data.table,
+  setDT,
+  setorder
 )
 importFrom(dplyr,
-  `%>%`,
+  "%>%",
   across,
+  bind_cols,
   case_when,
   filter,
   group_by,
@@ -39,6 +43,7 @@ importFrom(graphics,
   par
 )
 importFrom(stats,reorder)
+importFrom(stringi,stri_sub)
 importFrom(utils,
   download.file,
   hasName,

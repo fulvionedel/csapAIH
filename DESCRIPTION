@@ -1,8 +1,8 @@
 Package: csapAIH
 Type: Package
 Title: Classificar Condições Sensíveis à Atenção Primária
-Version: 0.0.5
-Date: 2026-09-14
+Version: 0.0.5.1
+Date: \today 
 Author: Fúlvio Borges Nedel
 Maintainer: Fúlvio B. Nedel <fulvionedel@gmail.com>
 Description: Classifica um vetor com códigos da CID-10 segundo a Lista Brasileira 
@@ -24,9 +24,11 @@ Suggests:
     read.dbc,
     rmarkdown,
     scales,
+    testthat (>= 3.0.0),
     tidyr
 Imports: data.table,
-         dplyr
+         dplyr,
+         stringi
 Remotes: danicat/read.dbc,
          fulvionedel/Rcoisas
 LazyData: true
@@ -39,4 +41,5 @@ URL: https://github.com/fulvionedel/csapAIH, https://fulvionedel.github.io/csapA
 BugReports: https://github.com/fulvionedel/csapAIH/issues  
 VignetteBuilder: knitr
 Config/Needs/website: rmarkdown
-Config/roxygen2/version: 8.1.0
+Config/roxygen2/version: 8.1.1
+Config/testthat/edition: 3
