@@ -23,6 +23,28 @@ proc.obst(
 \description{
 Identifica os registros de hospitalizações por procedimentos obstétricos para internações por eventos não mórbidos (partos etc.) nas bases de dados do SIH/SUS (BD-SIH/SUS) e segundo as opções do usuário, (1) cria uma variável \code{procobst} com a identificação do procedimento, (2) exclui esses registros do banco de dados ou (3) cria um novo banco de dados somente com esses registros.
 }
+\examples{
+# Atributo "resumo" da operação
+proc.obst(aih500) |> attr("resumo")
+# Nº de linhas e colunas em "aih500":
+c(linhas = nrow(aih500), colunas = ncol(aih500))
+# Nº de linhas e colunas em "aih500" após a operação padrão de 'proc.obst'
+# i.e., "exclude":
+c(linhas = nrow(proc.obst(aih500)), colunas = ncol(proc.obst(aih500)))
+# Nº de linhas e colunas em "aih500" "procobst.action = 'extract'":
+c(linhas = nrow(proc.obst(aih500, procobst.action = "extract")),
+  colunas = ncol(proc.obst(aih500, procobst.action = "extract")))
+# Quando procobst.action = "identify", nenhum registro é excluído e é
+# acrescentada uma variável
+identificar <- proc.obst(aih500, procobst.action = "identify")
+c(linhas = nrow (identificar), colunas = ncol(identificar))
+identificar[1:3, c(24,114)]
+table(identificar$procobst)
+# Se quiser em inglês :B
+proc.obst(aih500, procobst.action = "identify", language = "en")$procobst |>
+ table()
+
+}
 \references{
 Brasil. Ministério da Saúde. Secretaria de Atenção à Saúde. Departamento de Regulação, Avaliação e Controle. Coordenação Geral de Sistemas de Informação - 2014. SIH – Sistema de Informação Hospitalar do SUS: Manual Técnico Operacional do Sistema. Ministério da Saúde: Brasília, 2015. 87p.
 }

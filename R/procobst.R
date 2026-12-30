@@ -9,6 +9,27 @@
 #' @param proc.rea Procedimento realizado, campo (\code{PROC_REA}) no arquivo da AIH.
 #' @param language Idioma de apresentação das mensagens e resumo das ações executadas; pode ser "pt" (default) para português ou "en" para inglês.
 #'
+#' @examples
+#' # Atributo "resumo" da operação
+#' proc.obst(aih500) |> attr("resumo")
+#' # Nº de linhas e colunas em "aih500":
+#' c(linhas = nrow(aih500), colunas = ncol(aih500))
+#' # Nº de linhas e colunas em "aih500" após a operação padrão de 'proc.obst'
+#' # i.e., "exclude":
+#' c(linhas = nrow(proc.obst(aih500)), colunas = ncol(proc.obst(aih500)))
+#' # Nº de linhas e colunas em "aih500" "procobst.action = 'extract'":
+#' c(linhas = nrow(proc.obst(aih500, procobst.action = "extract")),
+#'   colunas = ncol(proc.obst(aih500, procobst.action = "extract")))
+#' # Quando procobst.action = "identify", nenhum registro é excluído e é
+#' # acrescentada uma variável
+#' identificar <- proc.obst(aih500, procobst.action = "identify")
+#' c(linhas = nrow (identificar), colunas = ncol(identificar))
+#' identificar[1:3, c(24,114)]
+#' table(identificar$procobst)
+#' # Se quiser em inglês :B
+#' proc.obst(aih500, procobst.action = "identify", language = "en")$procobst |>
+#'  table()
+#'
 #' @seealso \code{\link{csapAIH}} \code{\link{partos}}
 #'
 #' @references
@@ -26,9 +47,11 @@ proc.obst <- function(x, procobst.action = "exclude", proc.rea = "PROC_REA", lan
   # Total of read records
   readrecs = nrow(x)
   if (language == "pt") {
+    niveis <- c('sim', 'n\u00E3o')
     suppressWarnings(message("Importados ", format(readrecs, big.mark = "."), " registros."))
   }
   if (language == "en") {
+    niveis <- c('yes', 'no')
     message("Read     ", format(readrecs, big.mark = " "), " records.")
   }
 
@@ -48,11 +71,13 @@ proc.obst <- function(x, procobst.action = "exclude", proc.rea = "PROC_REA", lan
   procobst <- c('0310010012', '0310010020', '0310010039', '0310010047', '0411010018',
                 '0411010026',  '0411010034', '0411010042', '0411020013', '0411020021')
 
-  if(data.table::is.data.table(x)) x <- data.frame(x)
-  proc.rea = as.character(x[, proc.rea])
-  nprocobst = sum(proc.rea %in% procobst)
-  pprocobst = nprocobst/readrecs
-  rpprocobst = round(pprocobst*100, 1)
+  nomeproc <- substitute(proc.rea)
+  nomeproc <- if(is.character(nomeproc)) nomeproc else deparse(nomeproc)
+  proc.rea <- x[[nomeproc]]
+
+  nprocobst <- sum(proc.rea %in% procobst)
+  pprocobst <- nprocobst/readrecs
+  rpprocobst <- round(pprocobst*100, 1)
 
   # --------------------------------
   # IF procobst.action == "exclude"
@@ -107,7 +132,6 @@ proc.obst <- function(x, procobst.action = "exclude", proc.rea = "PROC_REA", lan
     resumo = cbind(resumo, round(c(1, pprocobst, pprocobst)*100,1) )
     colnames(resumo) = c("Freq.", "Perc.")
 
-
     if (language == "en") {
       message("Extracted ",
               format(nprocobst, big.mark = " "),
@@ -134,7 +158,7 @@ proc.obst <- function(x, procobst.action = "exclude", proc.rea = "PROC_REA", lan
   # IF procobst.action == "identify"
   # ---------------------------------
   if (procobst.action == "identify") {
-    x$procobst <- factor(ifelse(proc.rea %in% procobst, 1, 2), labels=c('yes', 'no'))
+    x$procobst <- factor(ifelse(proc.rea %in% procobst, 1, 2), labels=niveis)
     finrecs = nrow(x)
     resumo = rbind(readrecs, finrecs)
     colnames(resumo) = "Freq."
@@ -150,7 +174,8 @@ proc.obst <- function(x, procobst.action = "exclude", proc.rea = "PROC_REA", lan
 
 # Returned object
 #----------------------------------------------
-    attr(x, which = "Records") = resumo
-    # attr(banco, which = "Resumo") = resumo
-    return(x)
+  # attributes(x)$resumo <- resumo
+  attr(x, which = "resumo") = resumo
+  attributes(x)$.internal.selfref <- NULL
+  return(x)
 }
