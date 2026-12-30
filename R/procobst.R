@@ -37,8 +37,7 @@
 #'
 #' @export
 #'
-proc.obst <- function(x, procobst.action = "exclude", proc.rea = "PROC_REA", language = "pt")
-  {
+proc.obst <- function(x, procobst.action = "exclude", proc.rea = "PROC_REA", language = "pt"){
   if(!is.data.frame(x)) stop("x must be a data frame")
   if(! procobst.action %in% c("exclude", "extract", "identify")) {
     stop("'procobst.action' must be 'exclude', 'extract' or 'identify'")

@@ -50,12 +50,4 @@ Organización Panamericana de la Salud (OPS). Plan estratégico de la OPS 2014-2
 }
 \seealso{
 \code{\link{csapAIH}}, \code{\link{nomesgruposCSAP}}
-
-Other csapAIH:
-\code{\link[=descreveCSAP]{descreveCSAP()}},
-\code{\link[=desenhaCSAP]{desenhaCSAP()}},
-\code{\link[=fetchcsap.healthbR]{fetchcsap.healthbR()}},
-\code{\link[=fetchcsap2]{fetchcsap2()}},
-\code{\link[=nomesgruposCSAP]{nomesgruposCSAP()}}
 }
-\concept{csapAIH}

@@ -166,12 +166,4 @@ desenhaCSAP(tabela, jaetabela = TRUE, tipo.graf = "base", titulo = "dados = tabe
 }
 \seealso{
 \code{\link{csapAIH}}, \code{\link{descreveCSAP}}, \code{\link[ggplot2]{ggplot}}, \code{\link{nomesgruposCSAP}}
-
-Other csapAIH:
-\code{\link[=descreveCSAP]{descreveCSAP()}},
-\code{\link[=fetchcsap.healthbR]{fetchcsap.healthbR()}},
-\code{\link[=fetchcsap2]{fetchcsap2()}},
-\code{\link[=nomesgruposCSAP]{nomesgruposCSAP()}},
-\code{\link[=tabCSAP]{tabCSAP()}}
 }
-\concept{csapAIH}

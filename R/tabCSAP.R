@@ -1,6 +1,5 @@
 #' @title Tabular Condições Sensíveis à Atenção Primária (CSAP)
 #' @aliases tabCSAP
-#' @family csapAIH
 #'
 #' @description Tabular Condições Sensíveis à Atenção Primária (CSAP) segundo a Lista Brasileira de Internações por Condições Sensíveis à Atenção Primária, em suas duas versões. Usa por padrão a lista da portaria ministerial, com 19 grupos de causa, (Brasil, 2008) e permite o uso da lista com 20 grupos de causa (Alfradique et al., 2009), recomendada pela Organização Panamericana da Saúde (OPS, 2013).
 #'
