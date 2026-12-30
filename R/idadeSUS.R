@@ -27,13 +27,13 @@
 #' df <- read.dbc::read.dbc("rdrs1801.dbc")
 #' idades <- idadeSUS(df)
 #' str(idades)
-#' summarise(idades)
+#' summary(idades)
 #' }
 #'
 #' data("aih100")
 #' idades <- idadeSUS(aih100)
 #' str(idades)
-#' summarise(idades)
+#' summary(idades)
 #'
 #' # Mortalidade
 #' # ----------------
