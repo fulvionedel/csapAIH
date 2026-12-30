@@ -10,7 +10,7 @@ segundo aquela função ("g01", ...)
 ## Usage
 
 ``` r
-adinomes(x, lista = "MS")
+adinomes(x, lista = "MS", lang = "pt.ca")
 ```
 
 ## Arguments
@@ -23,6 +23,13 @@ adinomes(x, lista = "MS")
 
   Lista CSAP a ser utilizada. O padrão é "MS" (v.
   [`nomesgruposCSAP`](https://fulvionedel.github.io/csapAIH/reference/nomesgruposCSAP.md)).
+
+- lang:
+
+  idioma em que se apresentam os nomes dos grupos; pode ser: "pt.ca"
+  (default) para nomes em português com acentos; "pt.sa" para nomes em
+  português sem acentos; "en" para nomes em inglês; ou "es" para nomes
+  em castelhano.
 
 ## Details
 
@@ -39,9 +46,9 @@ adinomes(csapAIH(aih100))[1:5, 9:11]
 #> Exportados 84 (84%) registros.
 #> Joining with `by = join_by(grupo)`
 #>   csap    grupo nomegrupo
-#> 1  não nao-CSAP      <NA>
-#> 2  não nao-CSAP      <NA>
-#> 3  não nao-CSAP      <NA>
-#> 4  não nao-CSAP      <NA>
+#> 1  não nao-CSAP  Não-CSAP
+#> 2  não nao-CSAP  Não-CSAP
+#> 3  não nao-CSAP  Não-CSAP
+#> 4  não nao-CSAP  Não-CSAP
 #> 5  sim      g10    Angina
 ```

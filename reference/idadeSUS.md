@@ -72,29 +72,13 @@ Ministério da Saúde: Brasília, 2010.
 ## Examples
 
 ``` r
+# Hospitalizações
+# ----------------
 if (FALSE) { # \dontrun{
 df <- read.dbc::read.dbc("rdrs1801.dbc")
 idades <- idadeSUS(df)
-
-# Em ordem, para pegar apenas um fator com a categoria desejada:
-## Idade em anos completos
-idade.ano.a <- idadeSUS(df)[1] # "data.frame" com 1 variável
-idade.ano.b <- idadeSUS(df)[,1] # vetor numérico
-idade.ano.c <- idadeSUS(df)["idade"] # "data.frame" com 1 variável
-all.equal(idade.ano.a, idade.ano.b)
-all.equal(idade.ano.a, idade.ano.c)
-all.equal(as.numeric(as.matrix(idade.ano.a)), idade.ano.b)
-attributes (idade.ano.b)
-
-## Faixa etária detalhada
-idade.detalhada.a <- idadeSUS(df)[2]
-idade.detalhada.b <- idadeSUS(df)[,2]
-idade.detalhada.c <- idadeSUS(df)["fxetar.det"]
-
-## Faixa etária quinquenal
-idade.fxet5.a <- idadeSUS(df)[3]
-idade.fxet5.a <- idadeSUS(df)[,3]
-idade.fxet5.a <- idadeSUS(df)["fxetar5"]
+str(idades)
+summarise(idades)
 } # }
 
 data("aih100")
@@ -105,23 +89,8 @@ str(idades)
 #>   ..- attr(*, "comment")= chr "em anos completos"
 #>  $ fxetar.det: Factor w/ 26 levels "<1ano"," 1ano",..: 25 15 19 5 1 17 25 19 22 22 ...
 #>  $ fxetar5   : Factor w/ 17 levels "0-4","5-9","10-14",..: 16 6 10 3 1 8 16 10 13 13 ...
-head(idades)
-#>   idade fxetar.det fxetar5
-#> 1    79      75-79   75-79
-#> 2    27      25-29   25-29
-#> 3    46      45-49   45-49
-#> 4    10     10anos   10-14
-#> 5     0      <1ano     0-4
-#> 6    39      35-39   35-39
-idade.ano <- idadeSUS(aih100)[1] ; str(idade.ano)
-#> 'data.frame':    100 obs. of  1 variable:
-#>  $ idade: num  79 27 46 10 0 39 78 48 61 62 ...
-#>   ..- attr(*, "comment")= chr "em anos completos"
-idade.detalhada <- idadeSUS(aih100)[,2] ; str(idade.detalhada)
-#>  Factor w/ 26 levels "<1ano"," 1ano",..: 25 15 19 5 1 17 25 19 22 22 ...
-idade.fxet5 <- idadeSUS(aih100)["fxetar5"] ; str(idade.fxet5)
-#> 'data.frame':    100 obs. of  1 variable:
-#>  $ fxetar5: Factor w/ 17 levels "0-4","5-9","10-14",..: 16 6 10 3 1 8 16 10 13 13 ...
+summarise(idades)
+#> Error in summarise(idades): could not find function "summarise"
 
 # Mortalidade
 # ----------------
